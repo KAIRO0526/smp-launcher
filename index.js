@@ -363,6 +363,12 @@ function getPlatformIcon(filename){
 
 app.on('ready', createWindow)
 app.on('ready', createMenu)
+app.on('ready', () => {
+    // With npm start, macOS would show the icon of Electron itself in the Dock.
+    if (!app.isPackaged) {
+        app.dock?.setIcon(path.join(__dirname, 'build', 'icon-mac.png'))
+    }
+})
 
 app.on('window-all-closed', () => {
     // On macOS it is common for applications and their menu bar

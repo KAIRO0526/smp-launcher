@@ -93,13 +93,13 @@ Fabric은 모드 안에 들어 있는 모드를 `.fabric/processedMods` 폴더�
 
 | 파일 | 쓰이는 곳 | 크기 |
 | ---- | --------- | ---- |
-| `app/assets/images/SealCircle.png` | 화면 안의 로고, macOS와 Linux의 창 아이콘 | 2083×2083 |
-| `app/assets/images/SealCircle.ico` | Windows의 창 아이콘 | 16, 24, 32, 48, 256 |
-| `app/assets/images/LoadingSeal.png` | 로딩 화면 가운데 그림 | 2083×2083 |
-| `app/assets/images/LoadingText.png` | 로딩 화면에서 돌아가는 글자 고리 | 2083×2083 |
+| `app/assets/images/SealCircle.png` | 화면 안의 로고, 서버 아이콘, macOS와 Linux의 창 아이콘 | 512×512 |
+| `app/assets/images/SealCircle.ico` | Windows의 앱, 설치 파일, 창 아이콘 | 16, 24, 32, 48, 64, 128, 256 |
+| `app/assets/images/Loading.png` | 로딩 화면의 움직이는 그림 (APNG). 화면에는 3배로 나옴 | 96×96 |
 | `app/assets/images/minecraft.icns` | macOS에서 실행한 게임의 Dock 아이콘 | 16, 32, 48, 128, 256 |
 | `app/assets/images/backgrounds/0.jpg` ~ `7.jpg` | 배경. 켤 때마다 하나를 무작위로 고름 | 16:9, 1920×1080 이상 권장 |
-| `build/icon.png` | 설치 파일과 앱 아이콘 | 2083×2083 |
+| `build/icon-mac.png` | macOS의 앱 아이콘. 둥근 모서리와 여백이 있어야 함 | 1024×1024 |
+| `build/icon.png` | Linux의 앱 아이콘 | 1024×1024 |
 
 배경은 개수를 바꿔도 되지만 이름은 `0.jpg`부터 빠짐없이 이어져야 합니다.
 

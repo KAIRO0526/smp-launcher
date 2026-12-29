@@ -26,6 +26,7 @@ extraResources:
 
 # Windows Configuration
 win: 
+  icon: 'app/assets/images/SealCircle.ico'
   target: 
     - target: 'nsis'
       arch: 'x64'
@@ -39,6 +40,7 @@ nsis:
 
 # macOS Configuration
 mac:
+  icon: 'build/icon-mac.png'
   target:
     - target: 'dmg'
       arch:
