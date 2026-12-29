@@ -82,6 +82,7 @@ Fabric은 모드 안에 들어 있는 모드를 `.fabric/processedMods` 폴더�
 | 서버 주소, 모드, 게임 버전 | `distro/config.toml` |
 | 허용할 JVM 옵션 | `app/assets/js/launchguard.js`의 `TUNING_OPTIONS` |
 | 배포 파일을 올린 주소 | `app/assets/js/distromanager.js`의 `REMOTE_DISTRO_URL` |
+| 소식 주소(RSS). 비워 두면 "소식" 버튼이 보이지 않음 | `distro/build.js`의 `rss` |
 | 런처 이름, 환영 문구, 링크 | `app/assets/lang/_custom.toml` |
 | 그 밖의 화면 문구 | `app/assets/lang/ko_KR.toml` |
 | 자동 업데이트 주소 (지금은 꺼져 있음) | `electron-builder.yml`의 `publish` |

@@ -867,9 +867,17 @@ async function digestMessage(str) {
  */
 async function initNews(){
 
+    // Without a feed there is nothing to open, so the button stays hidden.
+    const { rss } = (await DistroAPI.getDistribution()).rawDistribution
+    $('#newsButton').toggle(Boolean(rss))
+    if(!rss){
+        loggerLanding.debug('No RSS feed provided.')
+        return
+    }
+
     setNewsLoading(true)
 
-    const news = await loadNews()
+    const news = await loadNews(rss)
 
     newsArr = news?.articles || null
 
@@ -971,7 +979,7 @@ document.addEventListener('keydown', (e) => {
         // }
     } else {
         if(getCurrentView() === VIEWS.landing){
-            if(e.key === 'ArrowUp'){
+            if(e.key === 'ArrowUp' && $('#newsButton').is(':visible')){
                 document.getElementById('newsButton').click()
             }
         }
@@ -1005,18 +1013,13 @@ function displayArticle(articleObject, index){
 /**
  * Load news information from the RSS feed specified in the
  * distribution index.
+ * 
+ * @param {string} newsFeed The URL of the RSS feed.
  */
-async function loadNews(){
-
-    const distroData = await DistroAPI.getDistribution()
-    if(!distroData.rawDistribution.rss) {
-        loggerLanding.debug('No RSS feed provided.')
-        return null
-    }
+async function loadNews(newsFeed){
 
     const promise = new Promise((resolve, reject) => {
         
-        const newsFeed = distroData.rawDistribution.rss
         const newsHost = new URL(newsFeed).origin + '/'
         $.ajax({
             url: newsFeed,
