@@ -1,0 +1,17 @@
+subprojects {
+    apply plugin: 'java'
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 25
+    }
+
+    // Write the version into the description files of the mod and the plugin.
+    processResources {
+        def properties = [version: project.version]
+        inputs.properties properties
+        filesMatching(['fabric.mod.json', 'plugin.yml']) {
+            expand properties
+        }
+    }
+}

@@ -138,6 +138,16 @@
             "MD5": "59408305f4934ac4ee302babfd714a16",
             "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/fvZhQOqk/iris-fabric-1.12.3%2Bmc26.3.jar"
           }
+        },
+        {
+          "id": "smplauncher:smpmodcheck:1.0.0",
+          "name": "SMP Mod Check",
+          "type": "FabricMod",
+          "artifact": {
+            "size": 5851,
+            "MD5": "21311a7d9901a84ea82b3d280ba8ec0c",
+            "url": "https://kairo0526.github.io/smp-launcher/distro/own-mods/smpmodcheck-1.0.0.jar"
+          }
         }
       ]
     }

@@ -19,7 +19,7 @@ asar: true
 compression: 'maximum'
 
 files:
-  - '!{dist,distro,.gitignore,.nojekyll,.vscode,docs,dev-app-update.yml,.nvmrc,eslint.config.mjs}'
+  - '!{dist,distro,modcheck,.gitignore,.nojekyll,.vscode,docs,dev-app-update.yml,.nvmrc,eslint.config.mjs}'
 
 extraResources:
   - 'libraries'

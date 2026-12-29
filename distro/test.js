@@ -11,8 +11,9 @@ const http      = require('http')
 const os        = require('os')
 const path      = require('path')
 
+const { BASE_URL } = require('./baseurl')
+
 const DISTRO_PATH = path.join(__dirname, 'distribution.json')
-const VERSIONS_PATH = path.join(__dirname, 'versions')
 
 if(!fs.existsSync(DISTRO_PATH)){
     console.error('distro/distribution.json이 없습니다. npm run distro를 먼저 실행하세요.')
@@ -20,7 +21,7 @@ if(!fs.existsSync(DISTRO_PATH)){
 }
 
 const server = http.createServer((req, res) => {
-    fs.createReadStream(path.join(VERSIONS_PATH, path.basename(req.url)))
+    fs.createReadStream(path.join(__dirname, new URL(req.url, BASE_URL).pathname))
         .on('error', () => res.writeHead(404).end())
         .pipe(res)
 })
@@ -28,11 +29,9 @@ const server = http.createServer((req, res) => {
 server.listen(0, '127.0.0.1', () => {
     const distribution = fs.readJsonSync(DISTRO_PATH)
 
-    for(const { subModules = [] } of distribution.servers.flatMap(({ modules }) => modules)){
-        for(const { type, artifact } of subModules){
-            if(type === 'VersionManifest'){
-                artifact.url = `http://127.0.0.1:${server.address().port}/${path.basename(artifact.url)}`
-            }
+    for(const module of distribution.servers.flatMap(({ modules }) => modules)){
+        for(const { artifact } of [module, ...module.subModules ?? []]){
+            artifact.url = artifact.url.replace(BASE_URL, `http://127.0.0.1:${server.address().port}/`)
         }
     }
 

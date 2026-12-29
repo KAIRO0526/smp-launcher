@@ -1,0 +1,16 @@
+name: SmpModCheck
+version: '${version}'
+main: smp.modcheck.server.ModCheckPlugin
+api-version: '26.3'
+description: 접속하는 플레이어의 모드 목록을 허용 목록과 비교합니다.
+
+commands:
+  modcheck:
+    description: 모드 검사를 관리합니다.
+    usage: /modcheck [save <플레이어> | test <on|off> | reload]
+    permission: smpmodcheck.admin
+
+permissions:
+  smpmodcheck.admin:
+    description: /modcheck 명령어를 쓸 수 있습니다.
+    default: op

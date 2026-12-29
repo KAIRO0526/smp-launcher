@@ -5,6 +5,7 @@ A free, non-commercial launcher for a private Minecraft: Java Edition server wit
 - It is based on the open-source [Helios Launcher](https://github.com/dscalzi/HeliosLauncher) by Daniel Scalzi.
 - Players sign in with their own Microsoft account on Microsoft's sign-in page. The launcher never sees their password.
 - The access is only used to load the player's Minecraft profile and to start the game. Login tokens are stored only on the player's computer.
+- When a player joins our server, the server asks which mods are loaded. Only their IDs and versions are sent, and only to our server.
 - Players need their own copy of Minecraft: Java Edition.
 - It is still in development and has not been released yet.
 
@@ -37,11 +38,15 @@ npm start
 
 `npm start`와 설치한 런처는 GitHub에 올라가 있는 배포 파일을 씁니다. 친구가 파일을 내려받지 못한다고 하면 `npm run distro`를 다시 실행해 보세요. Modrinth에서 지워진 모드가 있으면 이름이 나옵니다.
 
-모드 파일은 이 저장소에 없습니다. 런처가 [Modrinth](https://modrinth.com)와 [Fabric](https://fabricmc.net)의 공식 주소에서 직접 내려받습니다.
+다른 사람이 만든 모드 파일은 이 저장소에 없습니다. 런처가 [Modrinth](https://modrinth.com)와 [Fabric](https://fabricmc.net)의 공식 주소에서 직접 내려받습니다. 우리가 직접 만든 모드만 `distro/own-mods`에 넣어 나눠 줍니다.
+
+서버에서 모드 검사를 쓰고 있다면, 모드를 바꾼 뒤에 [서버의 허용 목록도 새로 저장](modcheck/README.md#런처의-모드를-바꿨을-때)하세요.
 
 서버 주소는 배포 파일에 그대로 적히므로 누구나 볼 수 있습니다. 서버의 화이트리스트를 꼭 켜 두세요.
 
 ## 모드 검사
+
+### 런처의 검사
 
 유저는 런처에서 모드를 추가할 수 없습니다. 게임을 켜기 직전에 런처가 아래 내용을 확인하고, 문제가 있으면 게임을 켜지 않고 이유와 이름을 보여 줍니다. 유저의 파일은 지우지 않습니다.
 
@@ -53,7 +58,13 @@ npm start
 
 Fabric은 모드 안에 들어 있는 모드를 `.fabric/processedMods` 폴더에 풀어 둡니다. 그 파일의 내용이 원래와 다르면 런처가 이름 끝에 `.old`를 붙이고, Fabric이 올바른 파일을 다시 풉니다.
 
-런처는 유저의 컴퓨터에서 돌아가므로 이 검사만으로 모드를 완전히 막을 수는 없습니다. 런처나 Java를 직접 고치는 사람, 다른 런처로 접속하는 사람은 막지 못합니다. 그래서 서버 쪽 검사가 따로 필요합니다.
+런처는 유저의 컴퓨터에서 돌아가므로 이 검사만으로 모드를 완전히 막을 수는 없습니다. 런처나 Java를 직접 고치는 사람, 다른 런처로 접속하는 사람은 막지 못합니다. 그래서 서버에서도 검사합니다.
+
+### 서버의 검사
+
+플레이어가 접속하면 서버 플러그인이 켜져 있는 모드의 ID와 버전을 물어보고 허용 목록과 비교합니다. 다르거나 10초 안에 답이 없으면 킥합니다. 설치와 명령어는 [`modcheck/README.md`](modcheck/README.md)에 있습니다.
+
+**이 검사도 완벽한 핵 방지는 아닙니다.** 목록은 플레이어의 컴퓨터가 보내므로 조작할 수 있습니다. 허용된 모드와 같은 ID와 버전을 쓰는 핵, Fabric 모드가 아닌 핵이나 매크로도 찾지 못합니다. 실수로 모드를 넣은 사람과 다른 런처로 접속한 사람을 걸러 내는 용도로 쓰세요.
 
 ## 설치 파일 만들기
 

@@ -2,10 +2,12 @@
  * Generates the distribution files of the launcher from config.toml.
  * Run it with 'npm run distro'.
  *
- * We do not host the mods and the Fabric libraries, the distribution only points to their
- * official URLs (Modrinth and Fabric's maven). Each file is downloaded once to compare it
+ * We do not host the mods of others and the Fabric libraries, the distribution only points to
+ * their official URLs (Modrinth and Fabric's maven). Each file is downloaded once to compare it
  * with its official hash, and to get the size and MD5 which the launcher validates it with.
+ * Only our own mods are uploaded with the distribution.
  */
+const AdmZip         = require('adm-zip')
 const { createHash } = require('crypto')
 const fs             = require('fs-extra')
 const { MavenUtil }  = require('helios-core/common')
@@ -13,28 +15,20 @@ const path           = require('path')
 const semver         = require('semver')
 const toml           = require('toml')
 
+const { BASE_URL }   = require('./baseurl')
+
 const FABRIC_META_URL = 'https://meta.fabricmc.net/v2/versions/loader'
 const MODRINTH_URL = 'https://api.modrinth.com/v2'
 
 const CONFIG_PATH = path.join(__dirname, 'config.toml')
 const DISTRO_PATH = path.join(__dirname, 'distribution.json')
 const VERSIONS_PATH = path.join(__dirname, 'versions')
+const OWN_MODS_PATH = path.join(__dirname, 'own-mods')
 
 /**
  * A mistake in config.toml. The message is displayed to the user as it is.
  */
 class ConfigError extends Error {}
-
-/**
- * Resolve the URL of the folder which these files are uploaded to.
- * It is only configured in one place, REMOTE_DISTRO_URL in distromanager.js.
- *
- * @returns {string} The URL, with a trailing slash.
- */
-function resolveBaseUrl(){
-    const source = fs.readFileSync(path.join(__dirname, '..', 'app', 'assets', 'js', 'distromanager.js'), 'UTF-8')
-    return new URL('.', /^exports\.REMOTE_DISTRO_URL = '(.+)'/m.exec(source)[1]).href
-}
 
 /**
  * Load and validate config.toml.
@@ -119,11 +113,10 @@ async function resolveArtifact(url, sha512){
  * Resolve the module of Fabric, with its libraries as submodules.
  *
  * @param {Object} game The game versions from the config.
- * @param {string} baseUrl The URL of the folder which our own files are uploaded to.
  * @returns {Promise.<{module: Object, manifestName: string, manifest: Buffer}>} The module,
  * and the version manifest which has to be uploaded.
  */
-async function resolveFabric({ minecraft, fabricLoader }, baseUrl){
+async function resolveFabric({ minecraft, fabricLoader }){
     const loaders = (await getJson(`${FABRIC_META_URL}/${minecraft}`)).map(({ loader }) => loader)
     if(loaders.length === 0){
         throw new ConfigError(`Fabric이 마인크래프트 ${minecraft}을(를) 지원하지 않습니다.`)
@@ -164,7 +157,7 @@ async function resolveFabric({ minecraft, fabricLoader }, baseUrl){
                     id: manifestName,
                     name: 'Fabric (version.json)',
                     type: 'VersionManifest',
-                    artifact: { size: manifest.length, MD5: hash('md5', manifest), url: `${baseUrl}versions/${manifestName}.json` }
+                    artifact: { size: manifest.length, MD5: hash('md5', manifest), url: `${BASE_URL}versions/${manifestName}.json` }
                 },
                 ...libraries.filter(lib => !isLoader(lib))
             ]
@@ -239,13 +232,38 @@ async function resolveMods(mods, minecraft){
     }))
 }
 
+/**
+ * Resolve the modules of the mods which we made ourselves.
+ *
+ * @param {Object.<string, string>} ownMods The mods from the config. Each key is the name, each value the version.
+ * @returns {Array.<Object>} The modules.
+ */
+function resolveOwnMods(ownMods){
+    return Object.entries(ownMods).map(([name, version]) => {
+        const fileName = `${name}-${version}.jar`
+        const filePath = path.join(OWN_MODS_PATH, fileName)
+        if(!fs.existsSync(filePath)){
+            throw new ConfigError(`distro/own-mods 폴더에 ${fileName} 파일이 없습니다. [ownMods]에 적은 버전이 맞는지 확인하세요.`)
+        }
+
+        const file = fs.readFileSync(filePath)
+        console.log(`  ${name} ${version} (직접 만든 모드)`)
+        return {
+            id: `smplauncher:${name}:${version}`,
+            name: JSON.parse(new AdmZip(file).readAsText('fabric.mod.json')).name,
+            type: 'FabricMod',
+            artifact: { size: file.length, MD5: hash('md5', file), url: `${BASE_URL}own-mods/${fileName}` }
+        }
+    })
+}
+
 async function build(){
-    const { server, game, java, mods = {} } = loadConfig()
+    const { server, game, java, mods = {}, ownMods = {} } = loadConfig()
 
     console.log(`마인크래프트 ${game.minecraft}, Fabric Loader ${game.fabricLoader}`)
 
-    const fabric = await resolveFabric(game, resolveBaseUrl())
-    const modules = [fabric.module, ...await resolveMods(mods, game.minecraft)]
+    const fabric = await resolveFabric(game)
+    const modules = [fabric.module, ...await resolveMods(mods, game.minecraft), ...resolveOwnMods(ownMods)]
 
     const distribution = {
         version: '1.0.0',

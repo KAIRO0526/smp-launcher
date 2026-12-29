@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "smpmodcheck",
+  "version": "${version}",
+  "name": "SMP Mod Check",
+  "description": "SMP 서버가 물어보면 켜져 있는 모드의 ID와 버전 목록을 보냅니다. 다른 정보는 보내지 않습니다.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["smp.modcheck.client.ModCheckClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

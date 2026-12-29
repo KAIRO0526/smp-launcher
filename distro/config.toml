@@ -36,3 +36,9 @@ fabric-api = "0.170.0+26.3"
 sodium = "mc26.3-0.9.4-fabric"
 lithium = "mc26.3-0.26.6-fabric"
 iris = "1.12.3+26.3-fabric"
+
+# 우리가 직접 만든 모드입니다. distro/own-mods 폴더의 '이름-버전.jar' 파일을 그대로 올려서 나눠 줍니다.
+# 다른 사람이 만든 모드는 여기가 아니라 위의 [mods]에 적으세요.
+#   smpmodcheck: 서버가 물어보면 켜져 있는 모드 목록을 알려 줍니다. modcheck/README.md 참고.
+[ownMods]
+smpmodcheck = "1.0.0"
