@@ -7,7 +7,7 @@ A free, non-commercial launcher for a private Minecraft: Java Edition server wit
 - The access is only used to load the player's Minecraft profile and to start the game. Login tokens are stored only on the player's computer.
 - When a player joins our server, the server asks which mods are loaded. Only their IDs and versions are sent, and only to our server.
 - Players need their own copy of Minecraft: Java Edition.
-- It is still in development and has not been released yet.
+- It is still in development.
 
 NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
 
@@ -17,9 +17,21 @@ NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR 
 
 Daniel Scalzi가 만든 [Helios Launcher](https://github.com/dscalzi/HeliosLauncher)를 바탕으로 만들었습니다.
 
-## 실행하기
+## 설치하기
 
-[Node.js](https://nodejs.org/) 22가 필요합니다. 이 폴더에서 아래 명령을 차례로 실행하세요.
+윈도우 10과 11(64비트)에서 쓸 수 있습니다.
+
+1. [SMP-Launcher-setup.exe](https://github.com/KAIRO0526/smp-launcher/releases/latest/download/SMP-Launcher-setup.exe)를 내려받아 실행합니다.
+2. "Windows의 PC 보호" 창이 나오면 **추가 정보**를 누르고 **실행**을 누릅니다. 설치 파일에 유료 서명이 없어서 나오는 창입니다.
+3. 런처를 켜고 마인크래프트를 산 Microsoft 계정으로 로그인합니다. 게임과 모드, Java는 런처가 알아서 내려받습니다.
+
+새 버전이 나오면 런처가 알아서 내려받고, 런처를 닫을 때 설치합니다.
+
+윈도우 11의 **스마트 앱 컨트롤**이 켜져 있으면 서명이 없는 프로그램은 설치할 수 없습니다. 이 앱만 허용하는 방법은 없고, [Microsoft의 안내](https://support.microsoft.com/ko-kr/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)대로 끄면 설치할 수 있습니다. 끄면 다른 프로그램도 검사하지 않으므로 컴퓨터 주인이 직접 정하세요.
+
+## 코드로 실행하기
+
+맥에서는 이 방법으로 켭니다. [Node.js](https://nodejs.org/) 22가 필요합니다. 이 폴더에서 아래 명령을 차례로 실행하세요.
 
 ```console
 npm install
@@ -66,14 +78,15 @@ Fabric은 모드 안에 들어 있는 모드를 `.fabric/processedMods` 폴더�
 
 **이 검사도 완벽한 핵 방지는 아닙니다.** 목록은 플레이어의 컴퓨터가 보내므로 조작할 수 있습니다. 허용된 모드와 같은 ID와 버전을 쓰는 핵, Fabric 모드가 아닌 핵이나 매크로도 찾지 못합니다. 실수로 모드를 넣은 사람과 다른 런처로 접속한 사람을 걸러 내는 용도로 쓰세요.
 
-## 설치 파일 만들기
+## 새 버전 내기
 
-| 운영체제 | 명령 |
-| -------- | ---- |
-| macOS | `npm run dist:mac` |
-| Windows x64 | `npm run dist:win` |
+런처의 코드나 그림을 바꿨을 때만 필요합니다. 서버 주소와 모드는 새 버전을 내지 않아도 바뀝니다.
 
-결과물은 `dist` 폴더에 생깁니다. macOS용은 macOS에서, Windows용은 Windows에서 만드는 편이 안전합니다.
+1. 이 폴더에서 `npm version patch --no-git-tag-version`을 실행해 버전을 올리고, 바뀐 파일을 GitHub의 `main` 브랜치에 올립니다.
+2. GitHub 저장소의 [Actions](https://github.com/KAIRO0526/smp-launcher/actions/workflows/build.yml)에서 **Run workflow**를 누릅니다. 윈도우 설치 파일이 몇 분 안에 만들어집니다.
+3. [Releases](https://github.com/KAIRO0526/smp-launcher/releases)에 생긴 초안(Draft)을 열어 설명을 고치고 **Publish release**를 누릅니다. 그때부터 친구들이 내려받을 수 있고, 이미 설치한 런처도 새 버전을 받습니다.
+
+윈도우 컴퓨터에서는 `npm run dist:win`으로도 만들 수 있습니다. 결과물은 `dist` 폴더에 생기고 어디에도 올라가지 않습니다.
 
 ## 바꿀 수 있는 것
 
@@ -85,7 +98,7 @@ Fabric은 모드 안에 들어 있는 모드를 `.fabric/processedMods` 폴더�
 | 소식 주소(RSS). 비워 두면 "소식" 버튼이 보이지 않음 | `distro/build.js`의 `rss` |
 | 런처 이름, 환영 문구, 링크 | `app/assets/lang/_custom.toml` |
 | 그 밖의 화면 문구 | `app/assets/lang/ko_KR.toml` |
-| 자동 업데이트 주소 (지금은 꺼져 있음) | `electron-builder.yml`의 `publish` |
+| 자동 업데이트 주소 | `electron-builder.yml`의 `publish` |
 | Azure 클라이언트 ID | `app/assets/js/ipcconstants.js` |
 
 ## 이미지

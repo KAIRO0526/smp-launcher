@@ -1,37 +1,45 @@
-name: Build
+name: 윈도우 설치 파일 만들기
 
-# 직접 실행할 때만 빌드하고, 결과물은 어디에도 올리지 않습니다.
+# 직접 실행할 때만 만듭니다. 결과물은 초안 릴리스에 올라가고, 공개하기 전에는 다른 사람에게 보이지 않습니다.
 on: workflow_dispatch
 
 jobs:
-  release:
-    runs-on: ${{ matrix.os }}
+  windows:
+    runs-on: windows-latest
 
     permissions:
-      contents: read
+      contents: write
 
-    strategy:
-      matrix:
-        os: [macos-latest, ubuntu-latest, windows-latest]
+    env:
+      GH_TOKEN: ${{ github.token }}
+
+    defaults:
+      run:
+        shell: bash
 
     steps:
-      - name: Check out Git repository
+      - name: 코드 받기
         uses: actions/checkout@v6
 
-      - name: Set up Node
+      - name: Node 준비
         uses: actions/setup-node@v6
         with:
           node-version: 22
 
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: 3.x
+      - name: 버전 확인
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          if [ "$(gh release view "v$version" --json isDraft --jq .isDraft 2>/dev/null)" = false ]; then
+            echo "::error::$version 버전은 이미 공개했습니다. README의 '새 버전 내기'를 보고 버전을 올린 뒤 다시 실행하세요."
+            exit 1
+          fi
 
-      - name: Install Dependencies
+      - name: 패키지 설치
         run: npm ci
-        shell: bash
 
-      - name: Build
-        run: npm run dist -- --publish never
-        shell: bash
+      - name: 설치 파일을 만들어 초안 릴리스에 올리기
+        run: npm run dist:win -- --publish always
+
+      - name: 안내문 넣기
+        run: gh release edit "v$VERSION" --title "SMP Launcher $VERSION" --notes-file .github/release-notes.md

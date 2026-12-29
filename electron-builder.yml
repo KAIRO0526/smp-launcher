@@ -1,19 +1,18 @@
 appId: 'smplauncher'
 productName: 'SMP Launcher'
-artifactName: '${productName}-setup-${version}.${ext}'
+# 이름에 버전을 넣지 않아야 README의 내려받기 주소가 항상 최신 파일을 가리킵니다.
+artifactName: 'SMP-Launcher-setup.${ext}'
 
 # 원작자 표기입니다. 지우지 마세요.
 copyright: 'Copyright © 2018-2026 Daniel Scalzi'
 
 # 자동 업데이트 주소입니다. 바꿀 곳은 여기 한 곳뿐입니다.
-# 아직 업데이트를 올릴 저장소가 없어서 꺼 두었습니다(null).
-# 'publish: null'을 지우기만 하면 git의 origin 주소가 대신 쓰이니, 반드시 아래 내용으로 바꿔 주세요.
-#
-# publish:
-#   provider: 'github'
-#   owner: 'GitHub 계정 이름'
-#   repo: '저장소 이름'
-publish: null
+# 설치한 런처는 이 저장소에 공개된 릴리스에서 새 버전을 찾습니다.
+# 끄려면 아래 네 줄을 'publish: null' 한 줄로 바꾸세요. 지우기만 하면 git의 origin 주소가 대신 쓰입니다.
+publish:
+  provider: 'github'
+  owner: 'KAIRO0526'
+  repo: 'smp-launcher'
 
 asar: true
 compression: 'maximum'

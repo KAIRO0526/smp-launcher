@@ -1,6 +1,6 @@
 {
   "name": "smplauncher",
-  "version": "2.2.1",
+  "version": "1.0.0",
   "productName": "SMP Launcher",
   "description": "Minecraft launcher for a private SMP server, based on Helios Launcher",
   "author": "Daniel Scalzi (https://github.com/dscalzi/)",
