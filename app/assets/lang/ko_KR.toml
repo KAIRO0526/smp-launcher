@@ -291,7 +291,7 @@ selectAnotherAccountButton = "다른 계정 선택"
 
 [js.uicore.autoUpdate]
 checkingForUpdateButton = "업데이트를 확인하는 중..."
-installNowButton = "지금 설치"
+installNowButton = '지금 설치<span style="font-size: 10px;color: gray;text-shadow: none !important;">런처가 꺼졌다가 잠시 뒤 새 버전으로 다시 켜집니다.</span>'
 checkForUpdatesButton = "업데이트 확인"
 
 [js.auth.microsoft.error]
