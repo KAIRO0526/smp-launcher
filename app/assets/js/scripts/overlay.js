@@ -89,7 +89,8 @@ function toggleOverlay(toggleState, dismissable = false, content = 'overlayConte
             duration: 250,
             start: () => {
                 if(getCurrentView() === VIEWS.settings){
-                    document.getElementById('settingsContainer').style.backgroundColor = 'transparent'
+                    // Together with the background of the overlay, this is as dark as before.
+                    document.getElementById('settingsContainer').style.backgroundColor = 'rgba(0, 0, 0, 0.40)'
                 }
             }
         })
@@ -101,7 +102,7 @@ function toggleOverlay(toggleState, dismissable = false, content = 'overlayConte
             duration: 250,
             start: () => {
                 if(getCurrentView() === VIEWS.settings){
-                    document.getElementById('settingsContainer').style.backgroundColor = 'rgba(0, 0, 0, 0.50)'
+                    document.getElementById('settingsContainer').style.backgroundColor = null
                 }
             },
             complete: () => {
