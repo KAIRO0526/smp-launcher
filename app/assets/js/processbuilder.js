@@ -770,52 +770,18 @@ class ProcessBuilder {
                         continue
                     }
 
-                    // Extract the native library.
-                    const exclusionArr = lib.extract != null ? lib.extract.exclude : ['META-INF/', '.git', '.sha1']
-                    const artifact = lib.downloads.artifact
-
-                    // Location of native zip.
-                    const to = path.join(this.libPath, artifact.path)
-
-                    let zip = new AdmZip(to)
-                    let zipEntries = zip.getEntries()
-
-                    // Unzip the native zip.
-                    for(let i=0; i<zipEntries.length; i++){
-                        if(zipEntries[i].isDirectory) {
-                            continue
-                        }
-
-                        const fileName = zipEntries[i].entryName
-
-                        let shouldExclude = false
-
-                        // Exclude noted files.
-                        exclusionArr.forEach(function(exclusion){
-                            if(fileName.indexOf(exclusion) > -1){
-                                shouldExclude = true
-                            }
-                        })
-
-                        const extractName = fileName.includes('/') ? fileName.substring(fileName.lastIndexOf('/')) : fileName
-
-                        // Extract the file.
-                        if(!shouldExclude){
-                            fs.writeFile(path.join(tempNativePath, extractName), zipEntries[i].getData(), (err) => {
-                                if(err){
-                                    logger.error('Error while extracting native library:', err)
-                                }
-                            })
-                        }
-
-                    }
+                    // The game loads these from the classpath, like in the official launcher.
+                    // Extracting them does not work since 26.2, which looks in subfolders of tempNativePath.
+                    libs[lib.name] = path.join(this.libPath, lib.downloads.artifact.path)
                 }
                 // No natives
                 else {
                     const dlInfo = lib.downloads
                     const artifact = dlInfo.artifact
                     const to = path.join(this.libPath, artifact.path)
-                    const versionIndependentId = lib.name.substring(0, lib.name.lastIndexOf(':'))
+                    // Keep the classifier, otherwise netty's arm64 and x64 files for macOS replace each other.
+                    const [group, name, , classifier] = lib.name.split(':')
+                    const versionIndependentId = classifier ? `${group}:${name}:${classifier}` : `${group}:${name}`
                     libs[versionIndependentId] = to
                 }
             }

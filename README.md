@@ -25,6 +25,22 @@ npm install
 npm start
 ```
 
+## 서버 주소와 모드 바꾸기
+
+서버 주소, 모드, 게임 버전은 [`distro/config.toml`](distro/config.toml)에서만 바꿉니다. 모드는 한 줄에 하나씩 적고, 뺄 때는 그 줄을 지웁니다.
+
+바꾼 뒤에는 이 폴더에서 차례로 하세요.
+
+1. `npm run distro`: 배포 파일을 새로 만듭니다. 버전과 함께 필요한 모드를 공식 출처에서 확인하고, 잘못 적은 곳이 있으면 알려 줍니다.
+2. `npm run distro:test`: 올리기 전에 이 컴퓨터에서만 시험합니다.
+3. 바뀐 `distro` 폴더를 GitHub의 `main` 브랜치에 올립니다. 몇 분 뒤에 런처를 다시 켜면 모두 새 설정을 받습니다.
+
+`npm start`와 설치한 런처는 GitHub에 올라가 있는 배포 파일을 씁니다. 친구가 파일을 내려받지 못한다고 하면 `npm run distro`를 다시 실행해 보세요. Modrinth에서 지워진 모드가 있으면 이름이 나옵니다.
+
+모드 파일은 이 저장소에 없습니다. 런처가 [Modrinth](https://modrinth.com)와 [Fabric](https://fabricmc.net)의 공식 주소에서 직접 내려받습니다.
+
+서버 주소는 배포 파일에 그대로 적히므로 누구나 볼 수 있습니다. 서버의 화이트리스트를 꼭 켜 두세요.
+
 ## 설치 파일 만들기
 
 | 운영체제 | 명령 |
@@ -38,6 +54,8 @@ npm start
 
 | 내용 | 파일 |
 | ---- | ---- |
+| 서버 주소, 모드, 게임 버전 | `distro/config.toml` |
+| 배포 파일을 올린 주소 | `app/assets/js/distromanager.js`의 `REMOTE_DISTRO_URL` |
 | 런처 이름, 환영 문구, 링크 | `app/assets/lang/_custom.toml` |
 | 그 밖의 화면 문구 | `app/assets/lang/ko_KR.toml` |
 | 자동 업데이트 주소 (지금은 꺼져 있음) | `electron-builder.yml`의 `publish` |

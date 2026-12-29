@@ -14,7 +14,9 @@
     "dist:win": "npm run dist -- -w",
     "dist:mac": "npm run dist -- -m",
     "dist:linux": "npm run dist -- -l",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "distro": "node distro/build.js",
+    "distro:test": "node distro/test.js"
   },
   "engines": {
     "node": "22.x.x"

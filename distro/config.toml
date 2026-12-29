@@ -1,0 +1,38 @@
+# SMP 서버와 모드 설정입니다. 서버 주소와 모드는 이 파일에서만 바꿉니다.
+#
+# 바꾼 뒤 할 일
+#   1. npm run distro        배포 파일을 새로 만듭니다.
+#   2. npm run distro:test   올리기 전에 이 컴퓨터에서만 시험합니다.
+#   3. 바뀐 distro 폴더를 GitHub에 올립니다. 친구들은 런처를 다시 켜면 됩니다.
+
+[server]
+# 서버 주소. 예: "play.example.com" 또는 "123.45.67.89:25565"
+# 비워 두면 게임은 켜지지만 서버에 자동으로 접속하지는 않습니다.
+address = ""
+
+# 런처 화면에 보이는 이름, 설명, 버전
+name = "SMP"
+description = "친구들과 함께하는 마인크래프트 SMP 서버"
+version = "1.0.0"
+
+# 게임 폴더 이름입니다. 한 번 정하면 바꾸지 마세요.
+# 바꾸면 새 폴더에서 시작해서 게임 설정, 스크린샷, 셰이더를 다시 옮겨야 합니다.
+id = "smp"
+
+[game]
+minecraft = "26.3"
+fabricLoader = "0.20.1"
+
+[java]
+# 26.3에는 Java 25가 필요합니다. 이 값이 없으면 런처가 Java 21을 골라서 게임이 켜지지 않습니다.
+supported = ">=25.x"
+suggestedMajor = 25
+
+# 모드 목록입니다. 한 줄에 하나씩 '이름 = "버전"'으로 적고, 뺄 때는 그 줄을 지우세요.
+#   이름: Modrinth 주소의 마지막 부분. https://modrinth.com/mod/sodium 이면 sodium
+#   버전: Modrinth에 나온 버전 번호. "latest"라고 적으면 위 게임 버전용 최신 정식 버전을 고릅니다.
+[mods]
+fabric-api = "0.170.0+26.3"
+sodium = "mc26.3-0.9.4-fabric"
+lithium = "mc26.3-0.26.6-fabric"
+iris = "1.12.3+26.3-fabric"

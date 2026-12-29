@@ -1,3 +1,4 @@
+/* global document */
 const {ipcRenderer}  = require('electron')
 const fs             = require('fs-extra')
 const os             = require('os')
@@ -39,7 +40,15 @@ function onDistroLoad(data){
             ConfigManager.save()
         }
     }
-    ipcRenderer.send('distributionIndexDone', data != null)
+
+    // The listener in uibinder.js does not exist until the page is loaded. If the distribution
+    // is loaded faster than that, the launcher would never leave the loading screen.
+    const notify = () => ipcRenderer.send('distributionIndexDone', data != null)
+    if(document.readyState === 'loading'){
+        document.addEventListener('DOMContentLoaded', notify, { once: true })
+    } else {
+        notify()
+    }
 }
 
 // Ensure Distribution is downloaded and cached.
