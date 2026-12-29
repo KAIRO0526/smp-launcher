@@ -18,26 +18,9 @@ newsErrorFailedSpan = "Failed to Load News"
 newsErrorRetryButton = "Try Again"
 newsErrorNoneSpan = "No News"
 
-[ejs.login]
-loginCancelText = "Cancel"
-loginSubheader = "MINECRAFT LOGIN"
-loginEmailError = "* Invalid Value"
-loginEmailPlaceholder = "EMAIL OR USERNAME"
-loginPasswordError = "* Required"
-loginPasswordPlaceholder = "PASSWORD"
-loginForgotPasswordLink = "https://minecraft.net/password/forgot/"
-loginForgotPasswordText = "forgot password?"
-loginRememberMeText = "remember me?"
-loginButtonText = "LOGIN"
-loginNeedAccountLink = "https://minecraft.net/store/minecraft-java-edition/"
-loginNeedAccountText = "Need an Account?"
-loginPasswordDisclaimer1 = "Your password is sent directly to mojang and never stored."
-loginPasswordDisclaimer2 = "{appName} is not affiliated with Mojang AB."
-
 [ejs.loginOptions]
 loginOptionsTitle = "Login Options"
 loginWithMicrosoft = "Login with Microsoft"
-loginWithMojang = "Login with Mojang"
 cancelButton = "Cancel"
 
 [ejs.overlay]
@@ -62,8 +45,6 @@ tabAccountHeaderText = "Account Settings"
 tabAccountHeaderDesc = "Add new accounts or manage existing ones."
 microsoftAccount = "Microsoft"
 addMicrosoftAccount = "+ Add Microsoft Account"
-mojangAccount = "Mojang"
-addMojangAccount = "+ Add Mojang Account"
 minecraftTabHeaderText = "Minecraft Settings"
 minecraftTabHeaderDesc = "Options related to game launch."
 gameResolutionTitle = "Game Resolution"
@@ -111,6 +92,7 @@ aboutTitle = "{appName}"
 stableRelease = "Stable Release"
 versionText = "Version "
 sourceGithub = "Source (GitHub)"
+originalSource = "Original: Helios Launcher (Daniel Scalzi)"
 support = "Support"
 devToolsConsole = "DevTools Console"
 releaseNotes = "Release Notes"
@@ -138,19 +120,16 @@ state = "Server: {shortId}"
 microsoftLoginTitle = "Microsoft Login"
 microsoftLogoutTitle = "Microsoft Logout"
 
-[js.login]
-login = "LOGIN"
-loggingIn = "LOGGING IN"
-success = "SUCCESS"
-tryAgain = "Try Again"
-
-[js.login.error]
-invalidValue = "* Invalid Value"
-requiredValue = "* Required"
-
-[js.login.error.unknown]
-title = "Unknown Error During Login"
-desc = "An unknown error has occurred. Please see the console for details."
+[js.index.menu]
+about = "About"
+quit = "Quit"
+edit = "Edit"
+undo = "Undo"
+redo = "Redo"
+cut = "Cut"
+copy = "Copy"
+paste = "Paste"
+selectAll = "Select All"
 
 [js.landing.launch]
 pleaseWait = "Please wait.."
@@ -169,6 +148,17 @@ loading = "Loading.."
 server = "SERVER"
 offline = "OFFLINE"
 players = "PLAYERS"
+
+[js.landing.mojangStatus]
+mojang-multiplayer-session-service = "Multiplayer Session Service"
+minecraft-skins = "Minecraft Skins"
+mojang-s-public-api = "Public API"
+mojang-accounts-website = "Mojang Accounts Website"
+microsoft-o-auth-server = "Microsoft OAuth Server"
+xbox-live-auth-server = "Xbox Live Auth Server"
+xbox-live-gatekeeper = "Xbox Live Gatekeeper"
+microsoft-minecraft-api = "Minecraft API for Microsoft Accounts"
+microsoft-minecraft-profile = "Minecraft Profile for Microsoft Accounts"
 
 [js.landing.systemScan]
 checking = "Checking system info.."
@@ -209,11 +199,13 @@ checkConsoleForDetails = "Please check the console (CTRL + Shift + i) for more d
 
 [js.landing.news]
 checking = "Checking for News"
+author = "by {author}"
+comments = "Comments: {count}"
 
 [js.landing.discord]
 loading = "Loading game.."
-joining = "Sailing to Westeros!"
-joined = "Exploring the Realm!"
+joining = "Joining the server!"
+joined = "Playing on the server!"
 
 [js.overlay]
 dismiss = "Dismiss"
@@ -222,12 +214,7 @@ dismiss = "Dismiss"
 executables = "Executables"
 allFiles = "All Files"
 
-[js.settings.mstfLogin]
-errorTitle = "Something Went Wrong"
-errorMessage = "Microsoft authentication failed. Please try again."
-okButton = "OK"
-
-[js.settings.mstfLogout]
+[js.settings.msftLogout]
 errorTitle = "Something Went Wrong"
 errorMessage = "Microsoft logout failed. Please try again."
 okButton = "OK"
@@ -276,6 +263,7 @@ newPreReleaseTitle = "New Pre-release Available"
 downloadingButton = "Downloading.."
 downloadButton = 'Download from GitHub<span style="font-size: 10px;color: gray;text-shadow: none !important;">Close the launcher and run the dmg to update.</span>'
 latestVersionTitle = "You Are Running the Latest Version"
+disabledTitle = "Automatic Updates Are Turned Off"
 checkForUpdatesButton = "Check for Updates"
 checkingForUpdatesButton = "Checking for Updates.."
 
@@ -302,6 +290,18 @@ installNowButton = "Install Now"
 checkForUpdatesButton = "Check for Updates"
 
 [js.auth.microsoft.error]
+notApprovedTitle = "Waiting for App Approval"
+notApprovedDesc = "You are logged in with Microsoft, but this launcher has not been approved for Minecraft logins yet. There is nothing wrong with your account.<br><br>You will be able to login without reinstalling the launcher once it is approved. It can take up to 24 hours for the approval to apply.<br>(Error code: MC-403)"
+networkTitle = "Unable to Reach the Login Servers"
+networkDesc = "The login servers did not respond. Ensure you are connected to the internet and try again later."
+accessDeniedTitle = "Login Cancelled"
+accessDeniedDesc = "The permissions requested by the launcher were denied. Please login again and accept them."
+appConfigTitle = "The Login of This Launcher Is Not Set Up Correctly"
+appConfigDesc = "Microsoft rejected the login request of this launcher. There is nothing wrong with your account.<br><br>The administrator of the launcher has to check the supported account types and the redirect URI of the Azure app registration.<br>(Error code: {code})"
+tooManyAttemptsTitle = "Too Many Login Attempts"
+tooManyAttemptsDesc = "Please wait a few minutes and try again."
+xboxCheckTitle = "Your Xbox Account Needs Attention"
+xboxCheckDesc = "Login to <a href=\"https://www.xbox.com/\">xbox.com</a> with the same account, complete the steps shown there (identity or age verification, terms of use, etc.), and try again.<br>(Error code: {code})"
 noProfileTitle = "Error During Login:<br>Profile Not Set Up"
 noProfileDesc = "Your Microsoft account does not yet have a Minecraft profile set up. If you have recently purchased the game or redeemed it through Xbox Game Pass, you have to set up your profile on <a href=\"https://minecraft.net/\">Minecraft.net</a>.<br><br>If you have not yet purchased the game, you can also do that on <a href=\"https://minecraft.net/\">Minecraft.net</a>."
 noXboxAccountTitle = "Error During Login:<br>No Xbox Account"
@@ -311,34 +311,4 @@ xblBannedDesc = "Your Microsoft account is from a country where Xbox Live is not
 under18Title = "Error During Login:<br>Parental Approval Required"
 under18Desc = "Accounts for users under the age of 18 must be added to a Family by an adult."
 unknownTitle = "Unknown Error During Login"
-unknownDesc = "An unknown error has occurred. Please see the console for details."
-
-[js.auth.mojang.error]
-methodNotAllowedTitle = "Internal Error:<br>Method Not Allowed"
-methodNotAllowedDesc = "Method not allowed. Please report this error."
-notFoundTitle = "Internal Error:<br>Not Found"
-notFoundDesc = "The authentication endpoint was not found. Please report this issue."
-accountMigratedTitle = "Error During Login:<br>Account Migrated"
-accountMigratedDesc = "You've attempted to login with a migrated account. Try again using the account email as the username."
-invalidCredentialsTitle = "Error During Login:<br>Invalid Credentials"
-invalidCredentialsDesc = "The email or password you've entered is incorrect. Please try again."
-tooManyAttemptsTitle = "Error During Login:<br>Too Many Attempts"
-tooManyAttemptsDesc = "There have been too many login attempts with this account recently. Please try again later."
-invalidTokenTitle = "Error During Login:<br>Invalid Token"
-invalidTokenDesc = "The provided access token is invalid."
-tokenHasProfileTitle = "Error During Login:<br>Token Has Profile"
-tokenHasProfileDesc = "Access token already has a profile assigned. Selecting profiles is not implemented yet."
-credentialsMissingTitle = "Error During Login:<br>Credentials Missing"
-credentialsMissingDesc = "Username/password was not submitted or password is less than 3 characters."
-invalidSaltVersionTitle = "Error During Login:<br>Invalid Salt Version"
-invalidSaltVersionDesc = "Invalid salt version."
-unsupportedMediaTypeTitle = "Internal Error:<br>Unsupported Media Type"
-unsupportedMediaTypeDesc = "Unsupported media type. Please report this error."
-accountGoneTitle = "Error During Login:<br>Account Migrated"
-accountGoneDesc = "Account has been migrated to a Microsoft account. Please log in with Microsoft."
-unreachableTitle = "Error During Login:<br>Unreachable"
-unreachableDesc = "Unable to reach the authentication servers. Ensure that they are online and you are connected to the internet."
-gameNotPurchasedTitle = "Error During Login:<br>Game Not Purchased"
-gameNotPurchasedDesc = "The account you are trying to login with has not purchased a copy of Minecraft. You may purchase a copy on <a href=\"https://minecraft.net/\">Minecraft.net</a>"
-unknownErrorTitle = "Unknown Error During Login"
-unknownErrorDesc = "An unknown error has occurred. Please see the console for details."
+unknownDesc = "An unknown error has occurred. Please try again later. (Error code: {code})"

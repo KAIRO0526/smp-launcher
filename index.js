@@ -110,6 +110,27 @@ app.disableHardwareAcceleration()
 
 
 const REDIRECT_URI_PREFIX = 'https://login.microsoftonline.com/common/oauth2/nativeclient?'
+// Microsoft stays on this page, instead of redirecting, if it does not accept the app itself.
+const MSFT_ERROR_PAGE_PREFIX = 'https://login.live.com/err.srf'
+
+/**
+ * Close an auth window if its page can't be loaded, ex. without an internet connection.
+ * It would just stay blank otherwise.
+ * 
+ * @param {BrowserWindow} authWindow The login or logout window.
+ * @param {function} onFailure Called right before the window is closed.
+ */
+function closeOnLoadFailure(authWindow, onFailure) {
+    authWindow.webContents.on('did-fail-load', (_, errorCode, errorDescription, _url, isMainFrame) => {
+        // -3 (ABORTED) is not a failure, the page was replaced by another one.
+        if(isMainFrame && errorCode !== -3) {
+            console.error('Unable to load the Microsoft page:', errorDescription)
+            onFailure()
+            // Unlike close(), this does not emit 'close', which would be handled as cancelled by the user.
+            authWindow.destroy()
+        }
+    })
+}
 
 // Microsoft Auth Login
 let msftAuthWindow
@@ -118,7 +139,8 @@ let msftAuthViewSuccess
 let msftAuthViewOnClose
 ipcMain.on(MSFT_OPCODE.OPEN_LOGIN, (ipcEvent, ...arguments_) => {
     if (msftAuthWindow) {
-        ipcEvent.reply(MSFT_OPCODE.REPLY_LOGIN, MSFT_REPLY_TYPE.ERROR, MSFT_ERROR.ALREADY_OPEN, msftAuthViewOnClose)
+        // Ex. the button was clicked twice. This window replies once it is done.
+        msftAuthWindow.focus()
         return
     }
     msftAuthSuccess = false
@@ -143,20 +165,26 @@ ipcMain.on(MSFT_OPCODE.OPEN_LOGIN, (ipcEvent, ...arguments_) => {
         }
     })
 
+    closeOnLoadFailure(msftAuthWindow, () => {
+        ipcEvent.reply(MSFT_OPCODE.REPLY_LOGIN, MSFT_REPLY_TYPE.ERROR, MSFT_ERROR.NETWORK, msftAuthViewOnClose)
+    })
+
     msftAuthWindow.webContents.on('did-navigate', (_, uri) => {
+        let queryMap
         if (uri.startsWith(REDIRECT_URI_PREFIX)) {
-            let queryMap = {}
-            
-            new URL(uri).searchParams.forEach((v, k) => {
-                queryMap[k] = v;
-            });
-
-            ipcEvent.reply(MSFT_OPCODE.REPLY_LOGIN, MSFT_REPLY_TYPE.SUCCESS, queryMap, msftAuthViewSuccess)
-
-            msftAuthSuccess = true
-            msftAuthWindow.close()
-            msftAuthWindow = null
+            queryMap = Object.fromEntries(new URL(uri).searchParams)
+        } else if (uri.startsWith(MSFT_ERROR_PAGE_PREFIX)) {
+            // The details are after the hash, ex. #error=unauthorized_client&error_description=...
+            queryMap = { error: 'unknown', ...Object.fromEntries(new URLSearchParams(new URL(uri).hash.slice(1))) }
+        } else {
+            return
         }
+
+        ipcEvent.reply(MSFT_OPCODE.REPLY_LOGIN, MSFT_REPLY_TYPE.SUCCESS, queryMap, msftAuthViewSuccess, msftAuthViewOnClose)
+
+        msftAuthSuccess = true
+        msftAuthWindow.close()
+        msftAuthWindow = null
     })
 
     msftAuthWindow.removeMenu()
@@ -169,7 +197,8 @@ let msftLogoutSuccess
 let msftLogoutSuccessSent
 ipcMain.on(MSFT_OPCODE.OPEN_LOGOUT, (ipcEvent, uuid, isLastAccount) => {
     if (msftLogoutWindow) {
-        ipcEvent.reply(MSFT_OPCODE.REPLY_LOGOUT, MSFT_REPLY_TYPE.ERROR, MSFT_ERROR.ALREADY_OPEN)
+        // Ex. the button was clicked twice. This window replies once it is done.
+        msftLogoutWindow.focus()
         return
     }
 
@@ -197,6 +226,10 @@ ipcMain.on(MSFT_OPCODE.OPEN_LOGOUT, (ipcEvent, uuid, isLastAccount) => {
         }
     })
     
+    closeOnLoadFailure(msftLogoutWindow, () => {
+        ipcEvent.reply(MSFT_OPCODE.REPLY_LOGOUT, MSFT_REPLY_TYPE.ERROR, MSFT_ERROR.NETWORK)
+    })
+
     msftLogoutWindow.webContents.on('did-navigate', (_, uri) => {
         if(uri.startsWith('https://login.microsoftonline.com/common/oauth2/v2.0/logoutsession')) {
             msftLogoutSuccess = true
@@ -239,7 +272,8 @@ function createWindow() {
     remoteMain.enable(win.webContents)
 
     const data = {
-        bkid: Math.floor((Math.random() * fs.readdirSync(path.join(__dirname, 'app', 'assets', 'images', 'backgrounds')).length)),
+        // Only count the images. macOS adds a hidden file to every folder which is opened in the Finder.
+        bkid: Math.floor((Math.random() * fs.readdirSync(path.join(__dirname, 'app', 'assets', 'images', 'backgrounds')).filter(file => file.endsWith('.jpg')).length)),
         lang: (str, placeHolders) => LangLoader.queryEJS(str, placeHolders)
     }
     Object.entries(data).forEach(([key, val]) => ejse.data(key, val))
@@ -256,6 +290,9 @@ function createWindow() {
 
     win.on('closed', () => {
         win = null
+        // These reply to the closed window, so a new one would wait for them forever.
+        msftAuthWindow?.destroy()
+        msftLogoutWindow?.destroy()
     })
 }
 
@@ -265,14 +302,14 @@ function createMenu() {
 
         // Extend default included application menu to continue support for quit keyboard shortcut
         let applicationSubMenu = {
-            label: 'Application',
+            label: LangLoader.queryEJS('app.title'),
             submenu: [{
-                label: 'About Application',
+                label: LangLoader.queryJS('index.menu.about'),
                 selector: 'orderFrontStandardAboutPanel:'
             }, {
                 type: 'separator'
             }, {
-                label: 'Quit',
+                label: LangLoader.queryJS('index.menu.quit'),
                 accelerator: 'Command+Q',
                 click: () => {
                     app.quit()
@@ -282,31 +319,31 @@ function createMenu() {
 
         // New edit menu adds support for text-editing keyboard shortcuts
         let editSubMenu = {
-            label: 'Edit',
+            label: LangLoader.queryJS('index.menu.edit'),
             submenu: [{
-                label: 'Undo',
+                label: LangLoader.queryJS('index.menu.undo'),
                 accelerator: 'CmdOrCtrl+Z',
                 selector: 'undo:'
             }, {
-                label: 'Redo',
+                label: LangLoader.queryJS('index.menu.redo'),
                 accelerator: 'Shift+CmdOrCtrl+Z',
                 selector: 'redo:'
             }, {
                 type: 'separator'
             }, {
-                label: 'Cut',
+                label: LangLoader.queryJS('index.menu.cut'),
                 accelerator: 'CmdOrCtrl+X',
                 selector: 'cut:'
             }, {
-                label: 'Copy',
+                label: LangLoader.queryJS('index.menu.copy'),
                 accelerator: 'CmdOrCtrl+C',
                 selector: 'copy:'
             }, {
-                label: 'Paste',
+                label: LangLoader.queryJS('index.menu.paste'),
                 accelerator: 'CmdOrCtrl+V',
                 selector: 'paste:'
             }, {
-                label: 'Select All',
+                label: LangLoader.queryJS('index.menu.selectAll'),
                 accelerator: 'CmdOrCtrl+A',
                 selector: 'selectAll:'
             }]

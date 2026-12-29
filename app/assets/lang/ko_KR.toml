@@ -1,0 +1,317 @@
+# 한국어 번역입니다. 여기에 없는 문구는 en_US.toml의 영어로 나옵니다.
+# 런처 이름, 환영 문구, 링크는 _custom.toml에서 바꾸세요.
+
+[ejs.landing]
+updateAvailableTooltip = "업데이트 있음"
+usernamePlaceholder = "사용자 이름"
+usernameEditButton = "변경"
+settingsTooltip = "설정"
+serverStatus = "서버"
+serverStatusPlaceholder = "오프라인"
+mojangStatus = "서비스 상태"
+mojangStatusTooltipTitle = "필수 서비스"
+mojangStatusNETitle = "기타&nbsp;서비스"
+newsButton = "소식"
+launchButton = "플레이"
+launchButtonPlaceholder = "&#8226; 선택한 서버 없음"
+launchDetails = "잠시만 기다려 주세요..."
+newsNavigationStatus = "{currentPage} / {totalPages}"
+newsErrorLoadSpan = "소식을 확인하는 중.."
+newsErrorFailedSpan = "소식을 불러오지 못했습니다"
+newsErrorRetryButton = "다시 시도"
+newsErrorNoneSpan = "소식이 없습니다"
+
+[ejs.loginOptions]
+loginOptionsTitle = "로그인"
+loginWithMicrosoft = "Microsoft 계정으로 로그인"
+cancelButton = "취소"
+
+[ejs.overlay]
+serverSelectHeader = "서버 선택"
+serverSelectConfirm = "선택"
+serverSelectCancel = "취소"
+accountSelectHeader = "계정 선택"
+accountSelectConfirm = "선택"
+accountSelectCancel = "취소"
+
+[ejs.settings]
+navHeaderText = "설정"
+navAccount = "계정"
+navMinecraft = "마인크래프트"
+navMods = "모드"
+navJava = "Java"
+navLauncher = "런처"
+navAbout = "정보"
+navUpdates = "업데이트"
+navDone = "완료"
+tabAccountHeaderText = "계정 설정"
+tabAccountHeaderDesc = "계정을 추가하거나 관리합니다."
+microsoftAccount = "Microsoft"
+addMicrosoftAccount = "+ Microsoft 계정 추가"
+minecraftTabHeaderText = "마인크래프트 설정"
+minecraftTabHeaderDesc = "게임 실행에 관한 설정입니다."
+gameResolutionTitle = "게임 해상도"
+launchFullscreenTitle = "전체 화면으로 실행"
+autoConnectTitle = "게임을 실행하면 서버에 자동으로 접속"
+launchDetachedTitle = "런처를 닫아도 게임 계속 실행"
+launchDetachedDesc = "이 설정을 끄면 런처를 닫을 때 게임도 함께 종료됩니다."
+tabModsHeaderText = "모드 설정"
+tabModsHeaderDesc = "모드를 켜거나 끕니다."
+switchServerButton = "변경"
+requiredMods = "필수 모드"
+optionalMods = "선택 모드"
+dropinMods = "직접 추가한 모드"
+addMods = "모드 추가"
+dropinRefreshNote = "(F5 키로 새로 고침)"
+shaderpacks = "셰이더 팩"
+shaderpackDesc = "셰이더를 켜거나 끕니다. 셰이더는 사양이 높은 컴퓨터에서만 원활하게 돌아갑니다. 원하는 셰이더 팩을 여기에 추가할 수 있습니다."
+selectShaderpack = "셰이더 팩 선택"
+tabJavaHeaderText = "Java 설정"
+tabJavaHeaderDesc = "Java 설정을 관리합니다. 잘 모르면 그대로 두세요."
+memoryTitle = "메모리"
+maxRAM = "최대 메모리"
+minRAM = "최소 메모리"
+memoryDesc = "최소 메모리는 3GB 이상을 권장합니다. 최소와 최대를 같은 값으로 맞추면 렉이 줄어들 수 있습니다."
+memoryTotalTitle = "전체"
+memoryAvailableTitle = "사용 가능"
+javaExecutableTitle = "Java 실행 파일"
+javaExecSelDialogTitle = "Java 실행 파일 선택"
+javaExecSelButtonText = "파일 선택"
+javaExecDesc = "게임을 실행하기 전에 Java 실행 파일을 검사합니다."
+javaPathDesc = "경로의 끝은 <strong>{pathSuffix}</strong> 형태여야 합니다."
+jvmOptsTitle = "추가 JVM 옵션"
+jvmOptsDesc = "게임을 실행할 때 JVM에 전달할 옵션입니다. <em>-Xms</em>와 <em>-Xmx</em>는 넣지 마세요."
+launcherTabHeaderText = "런처 설정"
+launcherTabHeaderDesc = "런처 자체에 관한 설정입니다."
+allowPrereleaseTitle = "사전 출시 버전으로 업데이트 허용"
+allowPrereleaseDesc = "사전 출시 버전에는 아직 충분히 테스트하지 않은 새 기능이 들어 있습니다.<br>지금 사전 출시 버전을 쓰고 있다면 항상 켜집니다."
+dataDirectoryTitle = "데이터 폴더"
+selectDataDirectory = "데이터 폴더 선택"
+chooseFolder = "폴더 선택"
+dataDirectoryDesc = "게임 파일과 런처가 설치한 Java를 저장하는 폴더입니다.<br>스크린샷과 월드는 이 안의 서버별 인스턴스 폴더에 저장됩니다."
+aboutTabHeaderText = "정보"
+aboutTabHeaderDesc = "현재 버전의 정보와 릴리스 노트를 확인합니다."
+aboutTitle = "{appName}"
+stableRelease = "정식 버전"
+versionText = "버전 "
+sourceGithub = "소스 코드(GitHub)"
+originalSource = "원본: Helios Launcher (Daniel Scalzi)"
+support = "문의"
+devToolsConsole = "개발자 콘솔"
+releaseNotes = "릴리스 노트"
+changelog = "변경 사항"
+noReleaseNotes = "릴리스 노트가 없습니다."
+viewReleaseNotes = "GitHub에서 릴리스 노트 보기"
+launcherUpdatesHeaderText = "런처 업데이트"
+launcherUpdatesHeaderDesc = "런처의 새 버전을 확인하고 설치합니다."
+checkForUpdates = "업데이트 확인"
+whatsNew = "새로운 기능"
+updateReleaseNotes = "업데이트 릴리스 노트"
+
+[ejs.waiting]
+waitingText = "Microsoft 응답을 기다리는 중..."
+
+[ejs.welcome]
+continueButton = "계속"
+
+
+[js.discord]
+waiting = "게임을 기다리는 중..."
+state = "서버: {shortId}"
+
+[js.index]
+microsoftLoginTitle = "Microsoft 로그인"
+microsoftLogoutTitle = "Microsoft 로그아웃"
+
+[js.index.menu]
+about = "정보"
+quit = "종료"
+edit = "편집"
+undo = "실행 취소"
+redo = "실행 복귀"
+cut = "오려두기"
+copy = "복사하기"
+paste = "붙여넣기"
+selectAll = "전체 선택"
+
+[js.landing.launch]
+pleaseWait = "잠시만 기다려 주세요..."
+failureTitle = "실행 중 오류가 발생했습니다"
+failureText = "자세한 내용은 콘솔(Ctrl + Shift + I)에서 확인할 수 있습니다."
+okay = "확인"
+
+[js.landing.selectedAccount]
+noAccountSelected = "선택한 계정 없음"
+
+[js.landing.selectedServer]
+noSelection = "선택한 서버 없음"
+loading = "불러오는 중..."
+
+[js.landing.serverStatus]
+server = "서버"
+offline = "오프라인"
+players = "접속자"
+
+[js.landing.mojangStatus]
+mojang-multiplayer-session-service = "멀티플레이 세션"
+minecraft-skins = "마인크래프트 스킨"
+mojang-s-public-api = "공개 API"
+mojang-accounts-website = "Mojang 계정 사이트"
+microsoft-o-auth-server = "Microsoft 로그인"
+xbox-live-auth-server = "Xbox Live 인증"
+xbox-live-gatekeeper = "Xbox Live 게이트키퍼"
+microsoft-minecraft-api = "마인크래프트 API"
+microsoft-minecraft-profile = "마인크래프트 프로필"
+
+[js.landing.systemScan]
+checking = "시스템 정보를 확인하는 중..."
+noCompatibleJava = "사용할 수 있는<br>Java가 없습니다"
+installJavaMessage = "마인크래프트를 실행하려면 Java {major}(64비트)가 필요합니다. 지금 설치할까요?"
+installJava = "Java 설치"
+installJavaManually = "직접 설치"
+javaDownloadPrepare = "Java 다운로드를 준비하는 중..."
+javaDownloadFailureTitle = "Java를 내려받지 못했습니다"
+javaDownloadFailureText = "자세한 내용은 콘솔(Ctrl + Shift + I)에서 확인할 수 있습니다."
+javaRequired = "게임을 실행하려면<br>Java가 필요합니다"
+javaRequiredMessage = 'Java {major}(64비트)가 설치되어 있어야 게임을 실행할 수 있습니다.<br><br>직접 설치하는 방법은 <a href="https://github.com/dscalzi/HeliosLauncher/wiki/Java-Management#manually-installing-a-valid-version-of-java">Java 설치 안내(영문)</a>에 있습니다. 돌아가서 자동 설치를 선택해도 됩니다.'
+javaRequiredDismiss = "확인"
+javaRequiredCancel = "돌아가기"
+
+[js.landing.downloadJava]
+findJdkFailure = "설치할 OpenJDK를 찾지 못했습니다."
+javaDownloadCorruptedError = "내려받은 JDK의 해시가 맞지 않습니다. 파일이 손상됐을 수 있습니다."
+extractingJava = "Java 압축을 푸는 중"
+javaInstalled = "Java를 설치했습니다!"
+
+[js.landing.dlAsync]
+loadingServerInfo = "서버 정보를 불러오는 중..."
+fatalError = "서버 정보를 불러오지 못했습니다"
+unableToLoadDistributionIndex = "서버 정보 파일(distribution.json)을 불러오지 못했습니다. 자세한 내용은 콘솔(Ctrl + Shift + I)에서 확인할 수 있습니다."
+pleaseWait = "잠시만 기다려 주세요..."
+errorDuringLaunchTitle = "실행 중 오류가 발생했습니다"
+seeConsoleForDetails = "자세한 내용은 콘솔(Ctrl + Shift + I)에서 확인할 수 있습니다."
+validatingFileIntegrity = "파일을 검사하는 중..."
+errorDuringFileVerificationTitle = "파일을 검사하지 못했습니다"
+downloadingFiles = "파일을 내려받는 중..."
+errorDuringFileDownloadTitle = "파일을 내려받지 못했습니다"
+preparingToLaunch = "실행을 준비하는 중..."
+launchingGame = "게임을 실행하는 중..."
+launchWrapperNotDownloaded = "게임 실행에 필요한 LaunchWrapper 파일을 제대로 내려받지 못해서 게임을 실행할 수 없습니다.<br><br>백신 프로그램이 이 파일을 막았는지 확인하고 다시 실행해 주세요. 문제가 계속되면 서버 관리자에게 알려 주세요."
+doneEnjoyServer = "준비가 끝났습니다. 즐거운 시간 보내세요!"
+checkConsoleForDetails = "자세한 내용은 콘솔(Ctrl + Shift + I)에서 확인할 수 있습니다."
+
+[js.landing.news]
+checking = "소식을 확인하는 중"
+author = "작성자: {author}"
+comments = "댓글 {count}개"
+
+[js.landing.discord]
+loading = "게임을 불러오는 중..."
+joining = "서버에 접속하는 중!"
+joined = "서버에서 플레이 중!"
+
+[js.overlay]
+dismiss = "닫기"
+
+[js.settings.fileSelectors]
+executables = "실행 파일"
+allFiles = "모든 파일"
+
+[js.settings.msftLogout]
+errorTitle = "로그아웃하지 못했습니다"
+errorMessage = "인터넷 연결을 확인하고 다시 시도해 주세요."
+okButton = "확인"
+
+[js.settings.authAccountSelect]
+selectButton = "계정 선택"
+selectedButton = "선택한 계정 &#10004;"
+
+[js.settings.authAccountLogout]
+lastAccountWarningTitle = "마지막 계정입니다"
+lastAccountWarningMessage = "로그인한 계정이 하나는 있어야 런처를 쓸 수 있습니다. 로그아웃하면 다시 로그인해야 합니다.<br><br>로그아웃할까요?"
+confirmButton = "로그아웃"
+cancelButton = "취소"
+
+[js.settings.authAccountPopulate]
+username = "사용자 이름"
+uuid = "UUID"
+selectAccount = "계정 선택"
+selectedAccount = "선택한 계정 ✓"
+logout = "로그아웃"
+
+[js.settings.dropinMods]
+removeButton = "제거"
+deleteFailedTitle = "모드를 삭제하지 못했습니다<br>{fullName}"
+deleteFailedMessage = "파일을 사용 중인 프로그램이 있는지 확인하고 다시 시도해 주세요."
+failedToggleTitle = "일부 모드를 켜거나 끄지 못했습니다"
+okButton = "확인"
+
+[js.settings.serverListing]
+mainServer = "메인 서버"
+
+[js.settings.java]
+selectedJava = "선택한 Java: {version} ({vendor})"
+invalidSelection = "선택한 Java가 없거나 사용할 수 없습니다"
+requiresJava = "Java {major}(64비트)가 필요합니다."
+availableOptions = "Java {major}에서 쓸 수 있는 옵션 (HotSpot VM)"
+
+[js.settings.about]
+preReleaseTitle = "사전 출시 버전"
+stableReleaseTitle = "정식 버전"
+releaseNotesFailed = "릴리스 노트를 불러오지 못했습니다."
+
+[js.settings.updates]
+newReleaseTitle = "새 버전이 있습니다"
+newPreReleaseTitle = "새 사전 출시 버전이 있습니다"
+downloadingButton = "내려받는 중..."
+downloadButton = 'GitHub에서 내려받기<span style="font-size: 10px;color: gray;text-shadow: none !important;">런처를 닫고 dmg 파일을 열어 설치하세요.</span>'
+latestVersionTitle = "최신 버전을 쓰고 있습니다"
+disabledTitle = "자동 업데이트가 꺼져 있습니다"
+checkForUpdatesButton = "업데이트 확인"
+checkingForUpdatesButton = "업데이트를 확인하는 중..."
+
+[js.settings.msftLogin]
+errorTitle = "로그인하지 못했습니다"
+errorMessage = "Microsoft 로그인 중 문제가 생겼습니다. 다시 시도해 주세요."
+okButton = "확인"
+
+[js.uibinder.startup]
+fatalErrorTitle = "런처를 시작할 수 없습니다"
+fatalErrorMessage = "서버 정보 파일(distribution.json)을 내려받지 못했고, 전에 저장해 둔 사본도 없습니다.<br><br>이 파일이 없으면 런처를 시작할 수 없습니다. 인터넷 연결을 확인하고 런처를 다시 실행해 주세요."
+closeButton = "닫기"
+
+[js.uibinder.validateAccount]
+failedMessageTitle = "로그인을 갱신하지 못했습니다"
+failedMessage = "<strong>{account}</strong> 계정의 로그인을 갱신하지 못했습니다. 다른 계정을 선택하거나 다시 로그인해 주세요."
+failedMessageSelectAnotherAccount = "<strong>{account}</strong> 계정의 로그인을 갱신하지 못했습니다. 다시 로그인해 주세요."
+loginButton = "로그인"
+selectAnotherAccountButton = "다른 계정 선택"
+
+[js.uicore.autoUpdate]
+checkingForUpdateButton = "업데이트를 확인하는 중..."
+installNowButton = "지금 설치"
+checkForUpdatesButton = "업데이트 확인"
+
+[js.auth.microsoft.error]
+notApprovedTitle = "앱 승인 대기 중입니다"
+notApprovedDesc = "Microsoft 로그인은 성공했지만, 이 런처가 아직 마인크래프트 로그인 승인을 받지 못했습니다. 계정에는 문제가 없습니다.<br><br>승인을 받으면 런처를 다시 설치하지 않아도 로그인됩니다. 승인 후 적용까지 최대 24시간이 걸릴 수 있습니다.<br>(오류 코드: MC-403)"
+networkTitle = "로그인 서버에 연결할 수 없습니다"
+networkDesc = "로그인 서버가 응답하지 않습니다. 인터넷 연결을 확인하고 잠시 후 다시 시도해 주세요."
+accessDeniedTitle = "로그인이 취소됐습니다"
+accessDeniedDesc = "런처의 권한 요청이 거부됐습니다. 다시 로그인하고 권한 요청 화면에서 동의해 주세요."
+appConfigTitle = "런처의 로그인 설정이 잘못됐습니다"
+appConfigDesc = "Microsoft가 이 런처의 로그인 요청을 거절했습니다. 계정에는 문제가 없습니다.<br><br>런처 관리자가 Azure 앱 등록에서 지원되는 계정 유형과 리디렉션 URI를 확인해야 합니다.<br>(오류 코드: {code})"
+tooManyAttemptsTitle = "로그인을 너무 많이 시도했습니다"
+tooManyAttemptsDesc = "몇 분 기다렸다가 다시 시도해 주세요."
+xboxCheckTitle = "Xbox 계정 확인이 필요합니다"
+xboxCheckDesc = "<a href=\"https://www.xbox.com/\">xbox.com</a>에 같은 계정으로 로그인해서 표시되는 안내(본인 확인, 성인 인증, 약관 동의 등)를 마친 뒤 다시 시도해 주세요.<br>(오류 코드: {code})"
+noProfileTitle = "마인크래프트 프로필이 없습니다"
+noProfileDesc = "이 Microsoft 계정에는 마인크래프트 프로필이 없습니다. 게임을 샀거나 Xbox Game Pass를 쓰고 있다면 <a href=\"https://minecraft.net/\">Minecraft.net</a>에서 프로필을 먼저 만들어 주세요.<br><br>아직 게임을 사지 않았다면 <a href=\"https://minecraft.net/\">Minecraft.net</a>에서 살 수 있습니다."
+noXboxAccountTitle = "Xbox 계정이 없습니다"
+noXboxAccountDesc = "이 Microsoft 계정에 연결된 Xbox 계정이 없습니다. <a href=\"https://www.xbox.com/\">xbox.com</a>에 같은 계정으로 로그인해서 Xbox 계정을 만든 뒤 다시 시도해 주세요."
+xblBannedTitle = "Xbox Live를 쓸 수 없는 계정입니다"
+xblBannedDesc = "이 Microsoft 계정의 국가에서는 Xbox Live를 쓸 수 없습니다."
+under18Title = "보호자의 승인이 필요합니다"
+under18Desc = "만 18세 미만의 계정은 보호자가 Microsoft 가족 그룹에 추가해야 로그인할 수 있습니다."
+unknownTitle = "알 수 없는 로그인 오류입니다"
+unknownDesc = "잠시 후 다시 시도해 주세요. 계속 실패하면 서버 관리자에게 아래 오류 코드를 알려 주세요.<br>(오류 코드: {code})"

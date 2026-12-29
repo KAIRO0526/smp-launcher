@@ -1,9 +1,9 @@
 /**
  * AuthManager
  * 
- * This module aims to abstract login procedures. Results from Mojang's REST api
- * are retrieved through our Mojang module. These results are processed and stored,
- * if applicable, in the config using the ConfigManager. All login procedures should
+ * This module aims to abstract login procedures. Results from Microsoft's REST api
+ * are retrieved through helios-core. These results are processed and stored, if
+ * applicable, in the config using the ConfigManager. All login procedures should
  * be made through this module.
  * 
  * @module authmanager
@@ -12,7 +12,6 @@
 const ConfigManager          = require('./configmanager')
 const { LoggerUtil }         = require('helios-core')
 const { RestResponseStatus } = require('helios-core/common')
-const { MojangRestAPI, MojangErrorCode } = require('helios-core/mojang')
 const { MicrosoftAuth, MicrosoftErrorCode } = require('helios-core/microsoft')
 const { AZURE_CLIENT_ID }    = require('./ipcconstants')
 const Lang = require('./langloader')
@@ -21,8 +20,18 @@ const log = LoggerUtil.getLogger('AuthManager')
 
 // Error messages
 
-function microsoftErrorDisplayable(errorCode) {
-    switch (errorCode) {
+// OAuth errors which mean that the app registration on Azure is not correct.
+// See https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow
+const APP_CONFIG_ERRORS = ['invalid_request', 'unauthorized_client', 'invalid_client', 'invalid_scope', 'unsupported_response_type']
+
+/**
+ * Get the message to display for a failed request of the auth flow.
+ * 
+ * @param {Object} response The failed MicrosoftResponse from helios-core.
+ * @returns {{title: string, desc: string}} The displayable error.
+ */
+function microsoftErrorDisplayable({ microsoftErrorCode, error }) {
+    switch (microsoftErrorCode) {
         case MicrosoftErrorCode.NO_PROFILE:
             return {
                 title: Lang.queryJS('auth.microsoft.error.noProfileTitle'),
@@ -43,131 +52,111 @@ function microsoftErrorDisplayable(errorCode) {
                 title: Lang.queryJS('auth.microsoft.error.under18Title'),
                 desc: Lang.queryJS('auth.microsoft.error.under18Desc')
             }
-        case MicrosoftErrorCode.UNKNOWN:
-            return {
-                title: Lang.queryJS('auth.microsoft.error.unknownTitle'),
-                desc: Lang.queryJS('auth.microsoft.error.unknownDesc')
-            }
+    }
+
+    // helios-core reports everything else as unknown, so look at the error itself.
+    const response = error?.response
+    if(response == null) {
+        // A failed connection always has a code, ex. ENOTFOUND. There is no error at all after a timeout.
+        return error == null || error.code != null ? exports.networkErrorDisplayable() : unknownErrorDisplayable(error.name)
+    }
+    if(response.body?.XErr != null) {
+        return {
+            title: Lang.queryJS('auth.microsoft.error.xboxCheckTitle'),
+            desc: Lang.queryJS('auth.microsoft.error.xboxCheckDesc', { code: `XErr-${response.body.XErr}` })
+        }
+    }
+    if(response.requestUrl === MicrosoftAuth.TOKEN_ENDPOINT && response.body?.error != null) {
+        return exports.oauthErrorDisplayable(response.body.error)
+    }
+    // Mojang rejects every login of an app which it has not approved yet.
+    if(response.statusCode === 403 && response.requestUrl === MicrosoftAuth.MC_AUTH_ENDPOINT) {
+        return {
+            title: Lang.queryJS('auth.microsoft.error.notApprovedTitle'),
+            desc: Lang.queryJS('auth.microsoft.error.notApprovedDesc')
+        }
+    }
+    if(response.statusCode === 429) {
+        return {
+            title: Lang.queryJS('auth.microsoft.error.tooManyAttemptsTitle'),
+            desc: Lang.queryJS('auth.microsoft.error.tooManyAttemptsDesc')
+        }
+    }
+    return unknownErrorDisplayable(`HTTP-${response.statusCode}`)
+}
+
+/**
+ * Get the message to display for an error which has no message of its own.
+ * 
+ * @param {string} code A short code which helps to find the cause.
+ * @returns {{title: string, desc: string}} The displayable error.
+ */
+function unknownErrorDisplayable(code) {
+    return {
+        title: Lang.queryJS('auth.microsoft.error.unknownTitle'),
+        desc: Lang.queryJS('auth.microsoft.error.unknownDesc', { code })
     }
 }
 
-function mojangErrorDisplayable(errorCode) {
-    switch(errorCode) {
-        case MojangErrorCode.ERROR_METHOD_NOT_ALLOWED:
-            return {
-                title: Lang.queryJS('auth.mojang.error.methodNotAllowedTitle'),
-                desc: Lang.queryJS('auth.mojang.error.methodNotAllowedDesc')
-            }
-        case MojangErrorCode.ERROR_NOT_FOUND:
-            return {
-                title: Lang.queryJS('auth.mojang.error.notFoundTitle'),
-                desc: Lang.queryJS('auth.mojang.error.notFoundDesc')
-            }
-        case MojangErrorCode.ERROR_USER_MIGRATED:
-            return {
-                title: Lang.queryJS('auth.mojang.error.accountMigratedTitle'),
-                desc: Lang.queryJS('auth.mojang.error.accountMigratedDesc')
-            }
-        case MojangErrorCode.ERROR_INVALID_CREDENTIALS:
-            return {
-                title: Lang.queryJS('auth.mojang.error.invalidCredentialsTitle'),
-                desc: Lang.queryJS('auth.mojang.error.invalidCredentialsDesc')
-            }
-        case MojangErrorCode.ERROR_RATELIMIT:
-            return {
-                title: Lang.queryJS('auth.mojang.error.tooManyAttemptsTitle'),
-                desc: Lang.queryJS('auth.mojang.error.tooManyAttemptsDesc')
-            }
-        case MojangErrorCode.ERROR_INVALID_TOKEN:
-            return {
-                title: Lang.queryJS('auth.mojang.error.invalidTokenTitle'),
-                desc: Lang.queryJS('auth.mojang.error.invalidTokenDesc')
-            }
-        case MojangErrorCode.ERROR_ACCESS_TOKEN_HAS_PROFILE:
-            return {
-                title: Lang.queryJS('auth.mojang.error.tokenHasProfileTitle'),
-                desc: Lang.queryJS('auth.mojang.error.tokenHasProfileDesc')
-            }
-        case MojangErrorCode.ERROR_CREDENTIALS_MISSING:
-            return {
-                title: Lang.queryJS('auth.mojang.error.credentialsMissingTitle'),
-                desc: Lang.queryJS('auth.mojang.error.credentialsMissingDesc')
-            }
-        case MojangErrorCode.ERROR_INVALID_SALT_VERSION:
-            return {
-                title: Lang.queryJS('auth.mojang.error.invalidSaltVersionTitle'),
-                desc: Lang.queryJS('auth.mojang.error.invalidSaltVersionDesc')
-            }
-        case MojangErrorCode.ERROR_UNSUPPORTED_MEDIA_TYPE:
-            return {
-                title: Lang.queryJS('auth.mojang.error.unsupportedMediaTypeTitle'),
-                desc: Lang.queryJS('auth.mojang.error.unsupportedMediaTypeDesc')
-            }
-        case MojangErrorCode.ERROR_GONE:
-            return {
-                title: Lang.queryJS('auth.mojang.error.accountGoneTitle'),
-                desc: Lang.queryJS('auth.mojang.error.accountGoneDesc')
-            }
-        case MojangErrorCode.ERROR_UNREACHABLE:
-            return {
-                title: Lang.queryJS('auth.mojang.error.unreachableTitle'),
-                desc: Lang.queryJS('auth.mojang.error.unreachableDesc')
-            }
-        case MojangErrorCode.ERROR_NOT_PAID:
-            return {
-                title: Lang.queryJS('auth.mojang.error.gameNotPurchasedTitle'),
-                desc: Lang.queryJS('auth.mojang.error.gameNotPurchasedDesc')
-            }
-        case MojangErrorCode.UNKNOWN:
-            return {
-                title: Lang.queryJS('auth.mojang.error.unknownErrorTitle'),
-                desc: Lang.queryJS('auth.mojang.error.unknownErrorDesc')
-            }
-        default:
-            throw new Error(`Unknown error code: ${errorCode}`)
+/**
+ * Get the message to display if a server could not be reached.
+ * 
+ * @returns {{title: string, desc: string}} The displayable error.
+ */
+exports.networkErrorDisplayable = function() {
+    return {
+        title: Lang.queryJS('auth.microsoft.error.networkTitle'),
+        desc: Lang.queryJS('auth.microsoft.error.networkDesc')
     }
+}
+
+/**
+ * Get the message to display for an OAuth error from Microsoft.
+ * 
+ * @param {string} error The OAuth error code, ex. access_denied.
+ * @returns {{title: string, desc: string}} The displayable error.
+ */
+exports.oauthErrorDisplayable = function(error) {
+    if(error === 'access_denied') {
+        return {
+            title: Lang.queryJS('auth.microsoft.error.accessDeniedTitle'),
+            desc: Lang.queryJS('auth.microsoft.error.accessDeniedDesc')
+        }
+    }
+    if(APP_CONFIG_ERRORS.includes(error)) {
+        return {
+            title: Lang.queryJS('auth.microsoft.error.appConfigTitle'),
+            desc: Lang.queryJS('auth.microsoft.error.appConfigDesc', { code: error })
+        }
+    }
+    // The error can come from an URL and is displayed as HTML, so only accept a plain code.
+    return unknownErrorDisplayable(/^\w+$/.test(error) ? error : 'OAuth')
 }
 
 // Functions
 
-/**
- * Add a Mojang account. This will authenticate the given credentials with Mojang's
- * authserver. The resultant data will be stored as an auth account in the
- * configuration database.
- * 
- * @param {string} username The account username (email if migrated).
- * @param {string} password The account password.
- * @returns {Promise.<Object>} Promise which resolves the resolved authenticated account object.
- */
-exports.addMojangAccount = async function(username, password) {
-    try {
-        const response = await MojangRestAPI.authenticate(username, password, ConfigManager.getClientToken())
-        console.log(response)
-        if(response.responseStatus === RestResponseStatus.SUCCESS) {
-
-            const session = response.data
-            if(session.selectedProfile != null){
-                const ret = ConfigManager.addMojangAuthAccount(session.selectedProfile.id, session.accessToken, username, session.selectedProfile.name)
-                if(ConfigManager.getClientToken() == null){
-                    ConfigManager.setClientToken(session.clientToken)
-                }
-                ConfigManager.save()
-                return ret
-            } else {
-                return Promise.reject(mojangErrorDisplayable(MojangErrorCode.ERROR_NOT_PAID))
-            }
-
-        } else {
-            return Promise.reject(mojangErrorDisplayable(response.mojangErrorCode))
-        }
-        
-    } catch (err){
-        log.error(err)
-        return Promise.reject(mojangErrorDisplayable(MojangErrorCode.UNKNOWN))
-    }
-}
-
 const AUTH_MODE = { FULL: 0, MS_REFRESH: 1, MC_REFRESH: 2 }
+
+// The maximum time (ms) to wait for each request of a new login.
+const LOGIN_REQUEST_TIMEOUT = 15000
+
+/**
+ * Resolve to a failed response if a request takes too long. The requests of helios-core
+ * have no timeout, so the user could be stuck on the waiting screen forever.
+ * 
+ * @param {Promise.<Object>} request The pending MicrosoftResponse from helios-core.
+ * @returns {Promise.<Object>} The response of the request, or a failed one without details.
+ */
+function withLoginTimeout(request) {
+    let timer
+    const timeout = new Promise(resolve => {
+        timer = setTimeout(() => {
+            log.error('No response from the server, giving up on this login.')
+            resolve({ responseStatus: RestResponseStatus.ERROR, microsoftErrorCode: MicrosoftErrorCode.UNKNOWN })
+        }, LOGIN_REQUEST_TIMEOUT)
+    })
+    return Promise.race([request, timeout]).finally(() => clearTimeout(timer))
+}
 
 /**
  * Perform the full MS Auth flow in a given mode.
@@ -181,14 +170,16 @@ const AUTH_MODE = { FULL: 0, MS_REFRESH: 1, MC_REFRESH: 2 }
  * @returns An object with all auth data. AccessToken object will be null when mode is MC_REFRESH.
  */
 async function fullMicrosoftAuthFlow(entryCode, authMode) {
+    // A failed refresh logs the user out, so do not give up on a slow one.
+    const send = authMode === AUTH_MODE.FULL ? withLoginTimeout : request => request
     try {
 
         let accessTokenRaw
         let accessToken
         if(authMode !== AUTH_MODE.MC_REFRESH) {
-            const accessTokenResponse = await MicrosoftAuth.getAccessToken(entryCode, authMode === AUTH_MODE.MS_REFRESH, AZURE_CLIENT_ID)
+            const accessTokenResponse = await send(MicrosoftAuth.getAccessToken(entryCode, authMode === AUTH_MODE.MS_REFRESH, AZURE_CLIENT_ID))
             if(accessTokenResponse.responseStatus === RestResponseStatus.ERROR) {
-                return Promise.reject(microsoftErrorDisplayable(accessTokenResponse.microsoftErrorCode))
+                return Promise.reject(microsoftErrorDisplayable(accessTokenResponse))
             }
             accessToken = accessTokenResponse.data
             accessTokenRaw = accessToken.access_token
@@ -196,21 +187,21 @@ async function fullMicrosoftAuthFlow(entryCode, authMode) {
             accessTokenRaw = entryCode
         }
         
-        const xblResponse = await MicrosoftAuth.getXBLToken(accessTokenRaw)
+        const xblResponse = await send(MicrosoftAuth.getXBLToken(accessTokenRaw))
         if(xblResponse.responseStatus === RestResponseStatus.ERROR) {
-            return Promise.reject(microsoftErrorDisplayable(xblResponse.microsoftErrorCode))
+            return Promise.reject(microsoftErrorDisplayable(xblResponse))
         }
-        const xstsResonse = await MicrosoftAuth.getXSTSToken(xblResponse.data)
+        const xstsResonse = await send(MicrosoftAuth.getXSTSToken(xblResponse.data))
         if(xstsResonse.responseStatus === RestResponseStatus.ERROR) {
-            return Promise.reject(microsoftErrorDisplayable(xstsResonse.microsoftErrorCode))
+            return Promise.reject(microsoftErrorDisplayable(xstsResonse))
         }
-        const mcTokenResponse = await MicrosoftAuth.getMCAccessToken(xstsResonse.data)
+        const mcTokenResponse = await send(MicrosoftAuth.getMCAccessToken(xstsResonse.data))
         if(mcTokenResponse.responseStatus === RestResponseStatus.ERROR) {
-            return Promise.reject(microsoftErrorDisplayable(mcTokenResponse.microsoftErrorCode))
+            return Promise.reject(microsoftErrorDisplayable(mcTokenResponse))
         }
-        const mcProfileResponse = await MicrosoftAuth.getMCProfile(mcTokenResponse.data.access_token)
+        const mcProfileResponse = await send(MicrosoftAuth.getMCProfile(mcTokenResponse.data.access_token))
         if(mcProfileResponse.responseStatus === RestResponseStatus.ERROR) {
-            return Promise.reject(microsoftErrorDisplayable(mcProfileResponse.microsoftErrorCode))
+            return Promise.reject(microsoftErrorDisplayable(mcProfileResponse))
         }
         return {
             accessToken,
@@ -222,7 +213,7 @@ async function fullMicrosoftAuthFlow(entryCode, authMode) {
         }
     } catch(err) {
         log.error(err)
-        return Promise.reject(microsoftErrorDisplayable(MicrosoftErrorCode.UNKNOWN))
+        return Promise.reject(unknownErrorDisplayable(err.name))
     }
 }
 
@@ -267,31 +258,6 @@ exports.addMicrosoftAccount = async function(authCode) {
 }
 
 /**
- * Remove a Mojang account. This will invalidate the access token associated
- * with the account and then remove it from the database.
- * 
- * @param {string} uuid The UUID of the account to be removed.
- * @returns {Promise.<void>} Promise which resolves to void when the action is complete.
- */
-exports.removeMojangAccount = async function(uuid){
-    try {
-        const authAcc = ConfigManager.getAuthAccount(uuid)
-        const response = await MojangRestAPI.invalidate(authAcc.accessToken, ConfigManager.getClientToken())
-        if(response.responseStatus === RestResponseStatus.SUCCESS) {
-            ConfigManager.removeAuthAccount(uuid)
-            ConfigManager.save()
-            return Promise.resolve()
-        } else {
-            log.error('Error while removing account', response.error)
-            return Promise.reject(response.error)
-        }
-    } catch (err){
-        log.error('Error while removing account', err)
-        return Promise.reject(err)
-    }
-}
-
-/**
  * Remove a Microsoft account. It is expected that the caller will invoke the OAuth logout
  * through the ipc renderer.
  * 
@@ -307,41 +273,6 @@ exports.removeMicrosoftAccount = async function(uuid){
         log.error('Error while removing account', err)
         return Promise.reject(err)
     }
-}
-
-/**
- * Validate the selected account with Mojang's authserver. If the account is not valid,
- * we will attempt to refresh the access token and update that value. If that fails, a
- * new login will be required.
- * 
- * @returns {Promise.<boolean>} Promise which resolves to true if the access token is valid,
- * otherwise false.
- */
-async function validateSelectedMojangAccount(){
-    const current = ConfigManager.getSelectedAccount()
-    const response = await MojangRestAPI.validate(current.accessToken, ConfigManager.getClientToken())
-
-    if(response.responseStatus === RestResponseStatus.SUCCESS) {
-        const isValid = response.data
-        if(!isValid){
-            const refreshResponse = await MojangRestAPI.refresh(current.accessToken, ConfigManager.getClientToken())
-            if(refreshResponse.responseStatus === RestResponseStatus.SUCCESS) {
-                const session = refreshResponse.data
-                ConfigManager.updateMojangAuthAccount(current.uuid, session.accessToken)
-                ConfigManager.save()
-            } else {
-                log.error('Error while validating selected profile:', refreshResponse.error)
-                log.info('Account access token is invalid.')
-                return false
-            }
-            log.info('Account access token validated.')
-            return true
-        } else {
-            log.info('Account access token validated.')
-            return true
-        }
-    }
-    
 }
 
 /**
@@ -414,12 +345,5 @@ async function validateSelectedMicrosoftAccount(){
  * otherwise false.
  */
 exports.validateSelected = async function(){
-    const current = ConfigManager.getSelectedAccount()
-
-    if(current.type === 'microsoft') {
-        return await validateSelectedMicrosoftAccount()
-    } else {
-        return await validateSelectedMojangAccount()
-    }
-    
+    return await validateSelectedMicrosoftAccount()
 }

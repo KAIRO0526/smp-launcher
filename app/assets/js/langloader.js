@@ -35,8 +35,8 @@ exports.queryEJS = function(id, placeHolders){
 exports.setupLanguage = function(){
     // Load Language Files
     exports.loadLanguage('en_US')
-    // Uncomment this when translations are ready
-    //exports.loadLanguage('xx_XX')
+    // Overrides the English strings, which are only used if a translation is missing.
+    exports.loadLanguage('ko_KR')
 
     // Load Custom Language File for Launcher Customizer
     exports.loadLanguage('_custom')

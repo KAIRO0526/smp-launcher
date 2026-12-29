@@ -1,3 +1,2 @@
-owner: dscalzi
-repo: HeliosLauncher
-provider: github
+# 개발 실행(npm start)에서는 업데이트를 확인하지 않으므로 비워 두었습니다.
+# 실제 업데이트 주소는 electron-builder.yml의 publish에 넣으세요.

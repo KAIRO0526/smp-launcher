@@ -1,7 +1,7 @@
 // NOTE FOR THIRD-PARTY
 // REPLACE THIS CLIENT ID WITH YOUR APPLICATION ID.
 // SEE https://github.com/dscalzi/HeliosLauncher/blob/master/docs/MicrosoftAuth.md
-exports.AZURE_CLIENT_ID = '1ce6e35a-126f-48fd-97fb-54d143ac6d45'
+exports.AZURE_CLIENT_ID = 'b1d5797f-e48d-4d20-9d5a-5f25544d56dc'
 // SEE NOTE ABOVE.
 
 
@@ -19,8 +19,8 @@ exports.MSFT_REPLY_TYPE = {
 }
 // Error types for ERROR reply.
 exports.MSFT_ERROR = {
-    ALREADY_OPEN: 'MSFT_AUTH_ERR_ALREADY_OPEN',
-    NOT_FINISHED: 'MSFT_AUTH_ERR_NOT_FINISHED'
+    NOT_FINISHED: 'MSFT_AUTH_ERR_NOT_FINISHED',
+    NETWORK: 'MSFT_AUTH_ERR_NETWORK'
 }
 
 exports.SHELL_OPCODE = {

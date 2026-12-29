@@ -1,8 +1,19 @@
-appId: 'helioslauncher'
-productName: 'Helios Launcher'
+appId: 'smplauncher'
+productName: 'SMP Launcher'
 artifactName: '${productName}-setup-${version}.${ext}'
 
+# 원작자 표기입니다. 지우지 마세요.
 copyright: 'Copyright © 2018-2026 Daniel Scalzi'
+
+# 자동 업데이트 주소입니다. 바꿀 곳은 여기 한 곳뿐입니다.
+# 아직 업데이트를 올릴 저장소가 없어서 꺼 두었습니다(null).
+# 'publish: null'을 지우기만 하면 git의 origin 주소가 대신 쓰이니, 반드시 아래 내용으로 바꿔 주세요.
+#
+# publish:
+#   provider: 'github'
+#   owner: 'GitHub 계정 이름'
+#   repo: '저장소 이름'
+publish: null
 
 asar: true
 compression: 'maximum'
@@ -41,8 +52,8 @@ linux:
   target: 'AppImage'
   maintainer: 'Daniel Scalzi'
   vendor: 'Daniel Scalzi'
-  synopsis: 'Modded Minecraft Launcher'
-  description: 'Custom launcher which allows users to join modded servers. All mods, configurations, and updates are handled automatically.'
+  synopsis: 'Minecraft SMP Launcher'
+  description: 'Minecraft launcher for a private SMP server, based on Helios Launcher.'
   category: 'Game'
 
 
