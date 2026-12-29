@@ -25,7 +25,7 @@ Daniel Scalzi가 만든 [Helios Launcher](https://github.com/dscalzi/HeliosLaunc
 2. "Windows의 PC 보호" 창이 나오면 **추가 정보**를 누르고 **실행**을 누릅니다. 설치 파일에 유료 서명이 없어서 나오는 창입니다.
 3. 런처를 켜고 마인크래프트를 산 Microsoft 계정으로 로그인합니다. 게임과 모드, Java는 런처가 알아서 내려받습니다.
 
-새 버전이 나오면 런처가 알아서 내려받고, 런처를 닫을 때 설치합니다.
+새 버전이 나오면 런처가 알아서 내려받고, 런처를 닫을 때 설치합니다. 바로 설치하려면 설정의 **업데이트**에서 **지금 설치**를 누르세요.
 
 윈도우 11의 **스마트 앱 컨트롤**이 켜져 있으면 서명이 없는 프로그램은 설치할 수 없습니다. 이 앱만 허용하는 방법은 없고, [Microsoft의 안내](https://support.microsoft.com/ko-kr/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)대로 끄면 설치할 수 있습니다. 끄면 다른 프로그램도 검사하지 않으므로 컴퓨터 주인이 직접 정하세요.
 
