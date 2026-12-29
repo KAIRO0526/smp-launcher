@@ -9,6 +9,7 @@ const os                    = require('os')
 const path                  = require('path')
 
 const ConfigManager            = require('./configmanager')
+const LaunchGuard              = require('./launchguard')
 
 const logger = LoggerUtil.getLogger('ProcessBuilder')
 
@@ -79,6 +80,7 @@ class ProcessBuilder {
 
         const child = child_process.spawn(ConfigManager.getJavaExecutable(this.server.rawServer.id), args, {
             cwd: this.gameDir,
+            env: LaunchGuard.cleanEnvironment(process.env),
             detached: ConfigManager.getLaunchDetached()
         })
 
@@ -378,6 +380,8 @@ class ProcessBuilder {
         args.push('-Xmx' + ConfigManager.getMaxRAM(this.server.rawServer.id))
         args.push('-Xms' + ConfigManager.getMinRAM(this.server.rawServer.id))
         args = args.concat(ConfigManager.getJVMOptions(this.server.rawServer.id))
+        // Other programs could load code into the running game with it, like -javaagent does at the start.
+        args.push('-XX:+DisableAttachMechanism')
         args.push('-Djava.library.path=' + tempNativePath)
 
         // Main Java Class
@@ -429,6 +433,8 @@ class ProcessBuilder {
         args.push('-Xmx' + ConfigManager.getMaxRAM(this.server.rawServer.id))
         args.push('-Xms' + ConfigManager.getMinRAM(this.server.rawServer.id))
         args = args.concat(ConfigManager.getJVMOptions(this.server.rawServer.id))
+        // Other programs could load code into the running game with it, like -javaagent does at the start.
+        args.push('-XX:+DisableAttachMechanism')
 
         // Main Java Class
         args.push(this.modManifest.mainClass)

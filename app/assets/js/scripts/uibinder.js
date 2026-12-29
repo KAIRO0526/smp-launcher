@@ -439,12 +439,3 @@ ipcRenderer.on('distributionIndexDone', async (event, res) => {
         }
     }
 })
-
-// Util for development
-async function devModeToggle() {
-    DistroAPI.toggleDevMode(true)
-    const data = await DistroAPI.refreshDistributionOrFallback()
-    ensureJavaSettings(data)
-    updateSelectedServer(data.servers[0])
-    syncModConfigurations(data)
-}

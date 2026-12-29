@@ -29,6 +29,7 @@ const {
 // Internal Requirements
 const DiscordWrapper          = require('./assets/js/discordwrapper')
 const { FullRepair }          = require('./assets/js/fullrepair')
+const LaunchGuard             = require('./assets/js/launchguard')
 const ProcessBuilder          = require('./assets/js/processbuilder')
 
 // Launch Elements
@@ -288,6 +289,38 @@ function showLaunchFailure(title, desc){
     )
     setOverlayHandler(null)
     toggleOverlay(true)
+    toggleLaunchArea(false)
+}
+
+/**
+ * Tell the player why the game was not started, with the names of the files or options.
+ * 
+ * @param {LaunchBlockedError} err The reason and the names.
+ * @param {string} modsDir The mods folder of the instance.
+ */
+function showLaunchBlocked({ reason, names }, modsDir){
+    const maxNames = 5
+    const title = Lang.queryJS(`landing.launchGuard.${reason}Title`)
+    const desc = [
+        Lang.queryJS(`landing.launchGuard.${reason}Text`),
+        '',
+        ...names.slice(0, maxNames).map(name => $('<div>').text(name).html()),
+        ...(names.length > maxNames ? [Lang.queryJS('landing.launchGuard.more', { count: names.length - maxNames })] : [])
+    ].join('<br>')
+
+    if(reason !== 'mods'){
+        showLaunchFailure(title, desc)
+        return
+    }
+
+    // The folder is hidden on macOS, so players need a way to open it.
+    setOverlayContent(title, desc, Lang.queryJS('landing.launchGuard.openModsFolder'), Lang.queryJS('landing.launchGuard.close'))
+    setOverlayHandler(() => {
+        shell.openPath(modsDir)
+        toggleOverlay(false)
+    })
+    setDismissHandler(null)
+    toggleOverlay(true, true)
     toggleLaunchArea(false)
 }
 
@@ -614,6 +647,8 @@ async function dlAsync(login = true) {
         }
 
         try {
+            await LaunchGuard.checkLaunch(serv, versionData, distributionIndexProcessor, mojangIndexProcessor)
+
             // Build Minecraft process.
             proc = pb.build()
 
@@ -636,6 +671,12 @@ async function dlAsync(login = true) {
             }
 
         } catch(err) {
+
+            if(err instanceof LaunchGuard.LaunchBlockedError){
+                loggerLaunchSuite.warn(err.message)
+                showLaunchBlocked(err, path.join(ConfigManager.getInstanceDirectory(), serv.rawServer.id, 'mods'))
+                return
+            }
 
             loggerLaunchSuite.error('Error during launch', err)
             showLaunchFailure(Lang.queryJS('landing.dlAsync.errorDuringLaunchTitle'), Lang.queryJS('landing.dlAsync.checkConsoleForDetails'))
