@@ -1,5 +1,17 @@
 # SMP Launcher
 
+A free, non-commercial launcher for a private Minecraft: Java Edition server with up to 20 friends. It sets up the game, the mods and Java for our server.
+
+- It is based on the open-source [Helios Launcher](https://github.com/dscalzi/HeliosLauncher) by Daniel Scalzi.
+- Players sign in with their own Microsoft account on Microsoft's sign-in page. The launcher never sees their password.
+- The access is only used to load the player's Minecraft profile and to start the game. Login tokens are stored only on the player's computer.
+- Players need their own copy of Minecraft: Java Edition.
+- It is still in development and has not been released yet.
+
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
+
+---
+
 친구들과 함께하는 마인크래프트 SMP 서버 전용 런처입니다.
 
 Daniel Scalzi가 만든 [Helios Launcher](https://github.com/dscalzi/HeliosLauncher)를 바탕으로 만들었습니다.
