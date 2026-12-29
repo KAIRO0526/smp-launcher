@@ -38,8 +38,17 @@ jobs:
       - name: 패키지 설치
         run: npm ci
 
-      - name: 설치 파일을 만들어 초안 릴리스에 올리기
-        run: npm run dist:win -- --publish always
+      - name: 설치 파일 만들기
+        run: npm run dist:win -- --publish never
 
-      - name: 안내문 넣기
-        run: gh release edit "v$VERSION" --title "SMP Launcher $VERSION" --notes-file .github/release-notes.md
+      # electron-builder에게 올리기를 맡기면 초안이 두 개로 나뉠 수 있어서 직접 올립니다.
+      - name: 초안 릴리스에 올리기
+        run: |
+          files=(dist/SMP-Launcher-setup.exe dist/SMP-Launcher-setup.exe.blockmap dist/latest.yml)
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            gh release upload "v$VERSION" "${files[@]}" --clobber
+            gh release edit "v$VERSION" --target "$GITHUB_SHA"
+          else
+            gh release create "v$VERSION" "${files[@]}" --draft --target "$GITHUB_SHA" --title "SMP Launcher $VERSION" --notes-file .github/release-notes.md
+          fi
+          gh release view "v$VERSION"
