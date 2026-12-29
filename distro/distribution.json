@@ -8,14 +8,14 @@
       "description": "친구들과 함께하는 마인크래프트 SMP 서버",
       "icon": "assets/images/SealCircle.png",
       "version": "1.0.0",
-      "address": "localhost",
+      "address": "pscr.kairolab.kr",
       "minecraftVersion": "26.3",
       "javaOptions": {
         "supported": ">=25.x",
         "suggestedMajor": 25
       },
       "mainServer": true,
-      "autoconnect": false,
+      "autoconnect": true,
       "modules": [
         {
           "id": "net.fabricmc:fabric-loader:0.20.1",

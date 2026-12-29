@@ -8,7 +8,7 @@
 [server]
 # 서버 주소. 예: "play.example.com" 또는 "123.45.67.89:25565"
 # 비워 두면 게임은 켜지지만 서버에 자동으로 접속하지는 않습니다.
-address = ""
+address = "pscr.kairolab.kr"
 
 # 런처 화면에 보이는 이름, 설명, 버전
 name = "SMP"
