@@ -6,8 +6,6 @@ updateAvailableTooltip = "업데이트 있음"
 usernamePlaceholder = "사용자 이름"
 usernameEditButton = "변경"
 settingsTooltip = "설정"
-serverStatus = "서버"
-serverStatusPlaceholder = "오프라인"
 mojangStatus = "서비스 상태"
 mojangStatusTooltipTitle = "필수 서비스"
 mojangStatusNETitle = "기타&nbsp;서비스"
@@ -143,11 +141,6 @@ noAccountSelected = "선택한 계정 없음"
 [js.landing.selectedServer]
 noSelection = "선택한 서버 없음"
 loading = "불러오는 중..."
-
-[js.landing.serverStatus]
-server = "서버"
-offline = "오프라인"
-players = "접속자"
 
 [js.landing.mojangStatus]
 mojang-multiplayer-session-service = "멀티플레이 세션"
