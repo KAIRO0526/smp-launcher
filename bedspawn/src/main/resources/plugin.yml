@@ -1,0 +1,5 @@
+name: SmpBedSpawn
+version: '${version}'
+main: smp.bedspawn.BedSpawnPlugin
+api-version: '26.3'
+description: 침대나 리스폰 정박기가 있는 플레이어는 다른 플러그인보다 우선해서 그곳에서 살아나게 합니다.
